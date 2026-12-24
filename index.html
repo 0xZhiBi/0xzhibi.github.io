@@ -1,0 +1,2780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>前端面试全面复习手册</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6fb; --panel:#ffffff; --panel2:#fafbff; --ink:#1e293b; --muted:#64748b;
+  --border:#e2e8f0; --brand:#4f46e5; --brand2:#0ea5e9; --brand-soft:#eef2ff;
+  --code-bg:#0f172a; --code-ink:#e2e8f0; --ok:#10b981; --warn:#f59e0b;
+  --shadow:0 8px 28px rgba(15,23,42,.06); --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --panel:#111a2e; --panel2:#0f172a; --ink:#e2e8f0; --muted:#94a3b8;
+  --border:#243047; --brand:#818cf8; --brand2:#38bdf8; --brand-soft:#1e293b;
+  --code-bg:#020617; --code-ink:#e2e8f0; --ok:#34d399; --warn:#fbbf24;
+  --shadow:0 8px 28px rgba(0,0,0,.35);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7; font-size:15px;
+}
+.app{display:flex; min-height:100vh}
+.sidebar{
+  width:272px; flex:0 0 272px; height:100vh; position:sticky; top:0; overflow-y:auto;
+  padding:22px 14px 26px; background:var(--panel); border-right:1px solid var(--border);
+}
+.brand{display:flex; align-items:center; gap:12px; padding:2px 8px 18px; border-bottom:1px solid var(--border); margin-bottom:14px}
+.logo{
+  width:42px; height:42px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  font-weight:800; color:#fff; font-size:16px; letter-spacing:-.5px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2)); box-shadow:0 6px 16px rgba(79,70,229,.35);
+}
+.brand h1{margin:0; font-size:16px; line-height:1.35}
+.brand p{margin:2px 0 0; font-size:11px; color:var(--muted); line-height:1.5}
+#nav{display:flex; flex-direction:column; gap:4px}
+.nav-item{
+  display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:10px; text-decoration:none;
+  color:var(--ink); font-size:13.5px; transition:.15s;
+}
+.nav-item:hover{background:var(--brand-soft); color:var(--brand)}
+.nav-ic{width:20px; text-align:center; flex-shrink:0}
+.nav-name{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.nav-prog{font-size:11px; color:var(--muted); font-family:Consolas,Monaco,monospace; background:var(--panel2); padding:1px 6px; border-radius:6px; border:1px solid var(--border)}
+.side-foot{margin-top:18px; padding:0 8px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; align-items:center}
+.side-foot button{background:none; border:none; color:var(--muted); font-size:12px; cursor:pointer; text-decoration:underline; padding:0}
+.side-foot button:hover{color:var(--brand)}
+
+.main{flex:1; min-width:0; max-width:1040px; margin:0 auto; padding:26px clamp(16px,3vw,42px) 90px}
+.topbar{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap}
+.headline h2{margin:0; font-size:24px; letter-spacing:-.3px}
+.stats{margin-top:4px; font-size:13px; color:var(--muted)}
+.toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.search{position:relative}
+.search input{
+  width:240px; padding:8px 12px 8px 32px; border-radius:10px; border:1px solid var(--border);
+  background:var(--panel); color:var(--ink); font-size:13.5px; outline:none; transition:.15s;
+}
+.search input:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft)}
+.search::before{content:"🔍"; position:absolute; left:10px; top:50%; transform:translateY(-50%); font-size:12px; opacity:.7}
+.toolbar button{
+  padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--panel);
+  color:var(--ink); font-size:13px; cursor:pointer; transition:.15s; white-space:nowrap;
+}
+.toolbar button:hover{border-color:var(--brand); color:var(--brand)}
+.progress-wrap{display:flex; align-items:center; gap:12px; margin-top:16px}
+.progress{flex:1; height:8px; background:var(--border); border-radius:99px; overflow:hidden}
+#progressBar{height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--brand2)); transition:width .3s ease}
+#progressText{font-size:12px; color:var(--muted); font-family:Consolas,Monaco,monospace; min-width:38px; text-align:right}
+
+.section{margin-top:34px; scroll-margin-top:18px}
+.sec-head{display:flex; align-items:center; gap:13px; margin-bottom:14px}
+.sec-icon{
+  width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:21px;
+  background:var(--brand-soft); flex-shrink:0;
+}
+.sec-info{flex:1; min-width:0}
+.sec-info h3{margin:0; font-size:19px; letter-spacing:-.2px}
+.sec-info p{margin:1px 0 0; font-size:12.5px; color:var(--muted)}
+.sec-count{font-size:12px; color:var(--muted); background:var(--panel); border:1px solid var(--border); padding:3px 10px; border-radius:99px; white-space:nowrap}
+
+.q-item{
+  background:var(--panel); border:1px solid var(--border); border-radius:14px; margin-bottom:10px;
+  overflow:hidden; transition:border-color .2s, box-shadow .2s;
+}
+.q-item:hover{box-shadow:var(--shadow)}
+.q-item.open{border-color:color-mix(in srgb, var(--brand) 45%, var(--border)); box-shadow:var(--shadow)}
+.q-head{display:flex; align-items:center; gap:11px; padding:13px 16px; cursor:pointer; user-select:none}
+.q-num{
+  font-family:Consolas,Monaco,monospace; font-size:11.5px; font-weight:700; color:var(--brand);
+  background:var(--brand-soft); padding:2px 7px; border-radius:6px; flex-shrink:0;
+}
+.q-title{flex:1; min-width:0; font-weight:600; font-size:14.5px; line-height:1.55; transition:color .2s}
+.q-item.mastered .q-title{color:var(--muted)}
+.master{display:flex; align-items:center; gap:3px; font-size:11.5px; color:var(--muted); flex-shrink:0; cursor:pointer; padding:2px 4px; border-radius:6px}
+.master:hover{background:var(--brand-soft)}
+.master input{accent-color:var(--ok); cursor:pointer; margin:0}
+.master span{white-space:nowrap}
+.arrow{color:var(--muted); font-size:12px; transition:transform .2s; flex-shrink:0; width:16px; text-align:center}
+.q-item.open .arrow{transform:rotate(180deg); color:var(--brand)}
+.q-body{display:none; padding:2px 18px 18px; border-top:1px dashed var(--border)}
+.q-item.open .q-body{display:block; animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0; transform:translateY(-3px)} to{opacity:1; transform:none}}
+.answer{font-size:14.5px}
+.answer h4{margin:14px 0 5px; font-size:13px; color:var(--brand); letter-spacing:.3px; display:flex; align-items:center; gap:6px}
+.answer h4::before{content:""; width:4px; height:13px; border-radius:2px; background:linear-gradient(var(--brand),var(--brand2)); display:inline-block}
+.answer p{margin:6px 0}
+.answer ul, .answer ol{margin:6px 0; padding-left:21px}
+.answer li{margin:3px 0}
+.answer li::marker{color:var(--brand)}
+.answer b, .answer strong{color:var(--ink); font-weight:700}
+.answer code{
+  font-family:Consolas,Monaco,"Courier New",monospace; font-size:.88em; background:var(--brand-soft);
+  color:var(--brand); padding:1px 5px; border-radius:4px; word-break:break-word;
+}
+.answer pre{
+  margin:10px 0; background:var(--code-bg); color:var(--code-ink); padding:12px 14px; border-radius:10px;
+  overflow-x:auto; font-size:12.5px; line-height:1.62; border:1px solid rgba(148,163,184,.16);
+}
+.answer pre code{background:transparent; color:inherit; padding:0; font-size:inherit; word-break:normal}
+.answer table{border-collapse:collapse; width:100%; margin:10px 0; font-size:13px}
+.answer th, .answer td{border:1px solid var(--border); padding:6px 10px; text-align:left; vertical-align:top}
+.answer th{background:var(--panel2); font-weight:600}
+.answer .tip{
+  background:var(--panel2); border-left:3px solid var(--brand2); padding:8px 12px; border-radius:0 8px 8px 0;
+  font-size:13px; color:var(--muted); margin:8px 0;
+}
+.empty{text-align:center; padding:70px 20px; color:var(--muted); font-size:14px; background:var(--panel); border:1px dashed var(--border); border-radius:16px; margin-top:26px}
+footer{margin-top:48px; text-align:center; font-size:12px; color:var(--muted)}
+
+@media(max-width:900px){
+  .app{flex-direction:column}
+  .sidebar{width:100%; flex:none; height:auto; position:static; padding:14px 14px 10px; border-right:none; border-bottom:1px solid var(--border)}
+  .brand{padding-bottom:10px; margin-bottom:10px}
+  #nav{flex-direction:row; overflow-x:auto; gap:6px; padding-bottom:4px}
+  .nav-item{white-space:nowrap; padding:6px 10px; background:var(--panel2); border:1px solid var(--border)}
+  .nav-prog{display:none}
+  .side-foot{display:none}
+  .main{padding-top:18px}
+  .search input{width:100%}
+  .search{flex:1; min-width:180px}
+}
+@media print{
+  .sidebar,.toolbar,.progress-wrap,.master,.arrow{display:none !important}
+  body{background:#fff; color:#000}
+  .main{padding:0; max-width:none}
+  .q-body{display:block !important; border-top:none}
+  .q-item{break-inside:avoid; box-shadow:none}
+  .answer pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">FE</div>
+      <div>
+        <h1>前端面试全面复习</h1>
+        <p>HTML · CSS · JS · TS · Vue · React · 工程化</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <span>进度保存在本机浏览器</span>
+      <button id="resetBtn" type="button">重置进度</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="headline">
+        <h2>全面复习题库</h2>
+        <div class="stats" id="stats">加载中...</div>
+      </div>
+      <div class="toolbar">
+        <div class="search"><input id="searchInput" type="search" placeholder="搜索题目或关键词..."></div>
+        <button id="expandBtn" type="button">展开全部</button>
+        <button id="collapseBtn" type="button">收起全部</button>
+        <button id="themeBtn" type="button" title="切换主题">🌙</button>
+      </div>
+    </header>
+    <div class="progress-wrap">
+      <div class="progress"><div id="progressBar"></div></div>
+      <span id="progressText">0%</span>
+    </div>
+    <div id="content"></div>
+    <footer>点击题目展开答案 · 右侧勾选「掌握」跟踪复习进度</footer>
+  </main>
+</div>
+
+<script>
+const DATA = [
+{
+  id: 'css', icon: '🎨', title: 'HTML / CSS', desc: '盒模型、BFC、布局、层叠、渲染流程与响应式适配',
+  questions: [
+    {
+      q: '标准盒模型和 IE 盒模型有什么区别？box-sizing 常见值有哪些？',
+      a: `<h4>核心区别</h4>
+<ul><li><b>标准盒模型（content-box）</b>：width/height 只包含内容区，实际占用宽度 = width + padding + border + margin。</li><li><b>IE 盒模型（border-box）</b>：width/height 包含内容区 + padding + border，实际占用宽度 = width + margin。</li></ul>
+<h4>box-sizing 取值</h4>
+<ul><li><code>content-box</code>：默认值，标准盒模型。</li><li><code>border-box</code>：IE 盒模型，实际项目通常全局设置 <code>*{box-sizing:border-box}</code>，这样百分比宽度加 padding 不会撑破布局。</li><li><code>inherit</code>：继承父元素。</li></ul>
+<h4>尺寸获取</h4>
+<ul><li><code>offsetWidth/offsetHeight</code>：内容 + padding + border（不含 margin，整数）。</li><li><code>clientWidth/clientHeight</code>：内容 + padding（不含 border 和滚动条）。</li><li><code>getBoundingClientRect()</code>：包含 border，受 transform 影响，返回小数。</li><li><code>scrollWidth/scrollHeight</code>：内容实际总宽高（包含溢出部分）。</li></ul>`
+    },
+    {
+      q: '什么是 BFC？触发条件有哪些？能解决什么问题？',
+      a: `<h4>定义</h4>
+<p>BFC（Block Formatting Context，块级格式化上下文）是页面中一个独立的渲染区域，内部元素如何布局由 BFC 规则决定，且不会影响外部的元素。</p>
+<h4>触发条件（满足其一即可）</h4>
+<ul><li>根元素 html</li><li><code>float</code> 不为 none</li><li><code>position</code> 为 absolute 或 fixed</li><li><code>display</code> 为 inline-block、table-cell、table-caption、flow-root</li><li><code>overflow</code> 不为 visible（hidden/auto/scroll）</li><li>display 为 flex/grid 布局容器的子项</li><li><code>contain</code> 为 layout、paint 等</li></ul>
+<h4>常见应用</h4>
+<ul><li><b>清除浮动</b>：父元素触发 BFC 后会包含浮动子元素，父高度不再塌陷；推荐 <code>display: flow-root</code>，语义最干净。</li><li><b>防止父子 margin 折叠</b>：父元素触发 BFC 后，父子 margin 不再合并。</li><li><b>两栏自适应布局</b>：左侧浮动，右侧 <code>overflow: hidden</code> 触发 BFC，形成独立区域不被浮动覆盖。</li><li><b>防止元素被外部浮动影响</b></li></ul>`
+    },
+    {
+      q: 'CSS 选择器优先级（权重）如何计算？',
+      a: `<p>优先级从高到低：</p>
+<ol><li><code>!important</code>（尽量不用）</li><li>内联样式 style：1000</li><li>ID 选择器：100</li><li>类、属性、伪类选择器：10</li><li>标签、伪元素选择器：1</li><li>通配符 *、继承样式：0（继承的样式优先级最低）</li></ol>
+<pre><code>/* 0,1,1,1：1 个 id + 1 个 class + 2 个标签 */
+#app .item p span { color: red; }
+
+/* 0,0,2,0：两个 class */
+.item.active { color: blue; }</code></pre>
+<ul><li>权重相同：后定义的覆盖先定义的（层叠顺序）。</li><li><code>:not()</code> 本身不增加权重，按括号内选择器计算。</li><li><code>:where()</code> 权重为 0，<code>:is()</code> 取参数中最高权重。</li><li>不要滥用 <code>!important</code>，会破坏层叠体系导致难以覆盖。</li></ul>
+<p><b>追问：</b>CSS 变量（自定义属性）遵循普通属性继承，不参与选择器权重计算。</p>`
+    },
+    {
+      q: '水平居中、垂直居中、水平垂直居中分别有哪些实现方案？',
+      a: `<h4>水平居中</h4>
+<ul><li>块级定宽：<code>margin: 0 auto</code></li><li>行内元素：父级 <code>text-align: center</code></li><li>flex：父级 <code>justify-content: center</code></li></ul>
+<h4>垂直居中</h4>
+<ul><li>单行文本：<code>line-height = height</code></li><li>flex：父级 <code>align-items: center</code></li></ul>
+<h4>水平 + 垂直居中</h4>
+<pre><code>/* 1. flex */
+.parent{display:flex; justify-content:center; align-items:center;}
+
+/* 2. grid */
+.parent{display:grid; place-items:center;}
+
+/* 3. absolute + transform（无需知道宽高） */
+.child{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);}
+
+/* 4. absolute + inset + margin:auto（需定宽高） */
+.child{position:absolute; inset:0; width:200px; height:100px; margin:auto;}
+
+/* 5. 表格布局 */
+.parent{display:table-cell; text-align:center; vertical-align:middle;}</code></pre>
+<p><b>追问：</b>绝对定位居中时，若祖先元素有 transform，会影响 absolute 的包含块。</p>`
+    },
+    {
+      q: '实现三栏布局（左右固定宽度、中间自适应）有哪些方案？圣杯与双飞翼的区别？',
+      a: `<h4>方案一：Flex（推荐）</h4>
+<pre><code>.container{display:flex;}
+.left,.right{width:200px; flex-shrink:0;}
+.center{flex:1; min-width:0;}</code></pre>
+<h4>方案二：Grid</h4>
+<pre><code>.container{display:grid; grid-template-columns:200px 1fr 200px;}</code></pre>
+<h4>方案三：圣杯布局（float + 负 margin）</h4>
+<ul><li>DOM 顺序：middle 在最前，left、right 在后。</li><li>三列全部 <code>float:left</code>；middle 宽 <code>100%</code>，两侧定宽 200px。</li><li>父容器设置左右 padding 预留两侧位置。</li><li>left 使用 <code>margin-left:-100%</code>；right 使用 <code>margin-right:-200px</code>，负外边距把两侧拉到 padding 区域。</li></ul>
+<h4>方案四：双飞翼布局</h4>
+<ul><li>与圣杯类似，但父容器不设 padding，middle 内部套一层 content，给 content 设置左右 margin 预留空间。</li><li>两侧同样使用负 margin 定位。</li></ul>
+<p class="tip">圣杯与双飞翼的核心区别：预留空间放在父级 padding（圣杯）还是中间列内部 margin（双飞翼）。现代开发优先 flex/grid，无需清浮动。</p>`
+    },
+    {
+      q: 'Flex 常用属性有哪些？flex:1、flex:auto、flex:none 的区别？',
+      a: `<h4>容器常用属性</h4>
+<ul><li><code>flex-direction</code>：主轴方向（row / column 等）</li><li><code>flex-wrap</code>：是否换行</li><li><code>justify-content</code>：主轴对齐</li><li><code>align-items</code>：副轴单行对齐</li><li><code>align-content</code>：副轴多行对齐</li><li><code>gap</code>：子项间距（避免额外 margin）</li></ul>
+<h4>子项属性</h4>
+<ul><li><code>flex-grow</code>：剩余空间放大比例</li><li><code>flex-shrink</code>：空间不足时缩小比例</li><li><code>flex-basis</code>：主轴初始尺寸</li><li><code>flex</code> 是 grow shrink basis 的简写</li></ul>
+<pre><code>flex: 1;        /* 等价于 1 1 0%：从 0 开始分配，平分剩余空间 */
+flex: auto;     /* 等价于 1 1 auto：先按内容尺寸，再分配剩余空间 */
+flex: none;     /* 等价于 0 0 auto：不放大也不缩小 */
+flex: 0 1 auto; /* 默认值 */</code></pre>
+<h4>高频坑点</h4>
+<ul><li>子项默认 <code>min-width: auto</code>，内容过长时无法收缩，需设置 <code>min-width: 0</code> 省略号才会生效。</li><li>固定宽子项建议 <code>flex: 0 0 200px</code> 或 <code>width:200px; flex-shrink:0</code>。</li></ul>`
+    },
+    {
+      q: 'Grid 布局了解多少？有哪些常用属性？',
+      a: `<p>Grid 是二维布局，Flex 是一维布局。</p>
+<pre><code>.container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+/* 命名区域 */
+.layout{
+  display: grid;
+  grid-template-areas: "header header" "sidebar main" "footer footer";
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 60px 1fr 50px;
+}
+.header{grid-area: header;}</code></pre>
+<ul><li><code>repeat(auto-fit / auto-fill, minmax(...))</code>：无需媒体查询即可实现卡片自适应列数。</li><li>子项：<code>grid-column: 1 / 3</code>（跨列）、<code>grid-row</code>、<code>justify-self</code>、<code>align-self</code>。</li><li>容器：<code>justify-items</code>、<code>align-items</code>、<code>place-items</code>、<code>justify-content</code>、<code>align-content</code>。</li><li><code>auto-fit</code> 会折叠空轨道，<code>auto-fill</code> 保留空轨道。</li></ul>`
+    },
+    {
+      q: '回流（重排）和重绘的区别？如何减少回流重绘？',
+      a: `<h4>概念</h4>
+<ul><li><b>回流（Reflow / Layout）</b>：元素的几何属性（宽高、位置、显隐、字体大小、内容）变化，浏览器重新计算布局。</li><li><b>重绘（Repaint）</b>：元素外观变化但布局不变（颜色、背景、visibility、阴影等）。</li><li>回流一定会引起重绘，重绘不一定回流。</li></ul>
+<h4>常见触发回流</h4>
+<ul><li>DOM 增删、内容修改、图片尺寸变化</li><li>改变 width/height/padding/border/margin/position 等</li><li>窗口 resize、字体加载</li><li>读取 <code>offsetTop/offsetWidth/scrollTop/getComputedStyle</code> 等触发强制同步布局（读写交替时造成 layout thrashing）</li></ul>
+<h4>优化手段</h4>
+<ul><li>批量修改 DOM：使用 <code>DocumentFragment</code>、<code>cloneNode</code>、display:none 后操作。</li><li>样式集中修改：切换 class 或使用 <code>cssText</code>。</li><li>动画优先使用 <code>transform</code> 和 <code>opacity</code>，可走合成层，避免动画中改变布局属性。</li><li>读写分离：先集中读取尺寸，再集中写入样式。</li><li>使用 <code>requestAnimationFrame</code> 做视觉更新。</li><li>长列表使用虚拟滚动；<code>content-visibility: auto</code> 减少离屏渲染。</li><li><code>will-change</code> 按需使用并适时移除，避免合成层过多占用内存。</li></ul>`
+    },
+    {
+      q: '什么是层叠上下文？z-index 为什么有时不生效？',
+      a: `<h4>创建层叠上下文的常见方式</h4>
+<ul><li>根元素 html</li><li><code>position</code> 为 relative/absolute/fixed/sticky 且 <code>z-index</code> 不为 auto</li><li>flex/grid 容器的子项且 z-index 不为 auto</li><li><code>opacity</code> 小于 1</li><li><code>transform / filter / perspective / backdrop-filter</code> 不为 none</li><li><code>isolation: isolate</code>、<code>mix-blend-mode</code> 非 normal、<code>will-change</code> 指定相关属性</li></ul>
+<h4>层叠顺序（同一层叠上下文内从下到上）</h4>
+<ol><li>背景和边框</li><li>z-index 为负的定位子元素</li><li>普通文档流块级元素</li><li>浮动元素</li><li>普通行内元素</li><li>z-index 为 0 / auto 的定位元素</li><li>z-index 为正的定位子元素</li></ol>
+<p><b>核心结论：</b>z-index 只在同一个层叠上下文中比较才有效。父元素创建了层叠上下文（如设置了 z-index:1 或 opacity:.9），其子元素无论 z-index 多大，都无法越过父级之上的同级元素。这是 z-index 失效的最常见原因。</p>`
+    },
+    {
+      q: 'position 有哪些值？sticky 失效的常见原因？',
+      a: `<table><tr><th>值</th><th>包含块 / 特点</th><th>是否脱离文档流</th></tr>
+<tr><td>static</td><td>默认，正常流</td><td>否</td></tr>
+<tr><td>relative</td><td>相对自身原位置偏移，不影响其他元素</td><td>否（保留占位）</td></tr>
+<tr><td>absolute</td><td>相对最近的非 static 祖先定位，找不到则相对初始包含块</td><td>是</td></tr>
+<tr><td>fixed</td><td>相对浏览器视口定位；若祖先有 transform/filter，会被该祖先当作包含块</td><td>是</td></tr>
+<tr><td>sticky</td><td>在阈值内表现为 relative，超过阈值表现为 fixed 效果</td><td>否（保留占位）</td></tr></table>
+<h4>sticky 失效常见原因</h4>
+<ul><li>没有设置 <code>top/bottom/left/right</code> 中的任意一个阈值。</li><li>任意祖先元素设置了 <code>overflow: hidden/auto/scroll</code>，会形成新的滚动/裁剪容器。</li><li>父容器高度不够，没有可滚动空间。</li><li>被同级元素遮挡或父级创建了层叠上下文导致层级问题。</li></ul>`
+    },
+    {
+      q: 'display:none、visibility:hidden、opacity:0 有什么区别？',
+      a: `<table><tr><th>属性</th><th>占位</th><th>触发回流/重绘</th><th>响应事件</th><th>可过渡</th></tr>
+<tr><td>display:none</td><td>不占位</td><td>回流 + 重绘</td><td>否</td><td>否（可在动画结束后切换）</td></tr>
+<tr><td>visibility:hidden</td><td>占位</td><td>重绘</td><td>否</td><td>transition 可行</td></tr>
+<tr><td>opacity:0</td><td>占位</td><td>重绘 / 合成层</td><td>是（仍在点击区域）</td><td>可行</td></tr></table>
+<ul><li><code>visibility:hidden</code> 的子元素设置 <code>visibility:visible</code> 可以重新显示；<code>display:none</code> 整个子树都不渲染。</li><li>无障碍：display:none 内容对读屏软件不可访问；opacity:0 仍可能被读取或点击，必要时加 <code>aria-hidden="true"</code> 和 <code>pointer-events:none</code>。</li></ul>`
+    },
+    {
+      q: '伪类和伪元素有什么区别？常用场景有哪些？',
+      a: `<ul><li><b>伪类（单冒号 :）</b>：选择处于特定状态的元素，如 <code>:hover</code>、<code>:focus</code>、<code>:first-child</code>、<code>:nth-child()</code>、<code>:not()</code>、<code>:disabled</code>。</li><li><b>伪元素（双冒号 ::）</b>：创建不在 DOM 中的虚拟元素，如 <code>::before</code>、<code>::after</code>、<code>::placeholder</code>、<code>::selection</code>、<code>::first-line</code>。</li><li>CSS3 规范用单冒号表示伪类、双冒号表示伪元素；旧写法 <code>:before</code> 等价于 <code>::before</code>。</li><li>两者选择器权重都按 1 个元素级（0,0,0,1）计算。</li><li><code>::before/::after</code> 必须设置 <code>content</code> 才能显示；不能作用于 input、img 等替换元素。</li></ul>`
+    },
+    {
+      q: 'margin 折叠（合并）有哪几种情况？如何解决？',
+      a: `<h4>三种折叠场景</h4>
+<ol><li><b>相邻兄弟</b>：上下 margin 取较大值（不是相加）。</li><li><b>父子</b>：父元素没有 border/padding/inline 内容/BFC 隔离时，子元素 margin-top 会传递到父元素外侧；子元素 margin-bottom 同理。</li><li><b>空元素</b>：自身 margin-top 与 margin-bottom 折叠。</li></ol>
+<p>负 margin 折叠时取绝对值较大的负值；正负相加取代数和。</p>
+<h4>解决父子折叠</h4>
+<ul><li>父元素触发 BFC：<code>overflow:hidden</code> 或 <code>display:flow-root</code>。</li><li>父元素加 border 或 padding 隔开。</li><li>父元素使用 flex/grid 布局。</li><li>用 padding 替代 margin，或添加伪元素隔开。</li></ul>`
+    },
+    {
+      q: '为什么要清除浮动？有哪些清除浮动的方案？',
+      a: `<h4>为什么清除</h4><p>浮动元素脱离普通文档流，父容器无法感知其高度，导致父高度塌陷，影响后续元素布局。</p>
+<h4>清除方案</h4>
+<pre><code>/* 1. 现代最推荐：触发 BFC 且语义明确 */
+.parent { display: flow-root; }
+
+/* 2. 伪元素清除（兼容性好） */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 3. 父级 overflow: hidden */
+.parent { overflow: hidden; }
+
+/* 4. 后续元素 clear 属性 */
+.next { clear: both; }</code></pre>
+<p><b>追问：</b><code>overflow:hidden</code> 会裁剪溢出内容、影响 sticky 和定位，不如 <code>flow-root</code> 干净。</p>`
+    },
+    {
+      q: 'CSS3 有哪些新特性？',
+      a: `<ul><li>选择器：属性选择器、<code>:nth-child</code>、<code>:is/:where/:has</code></li><li>视觉：圆角 <code>border-radius</code>、阴影 <code>box-shadow/text-shadow</code>、渐变 <code>linear-gradient</code>、滤镜 <code>filter</code></li><li>转换与动画：<code>transform / transition / animation</code></li><li>布局：多列布局、Flex、Grid、容器查询</li><li>响应式单位：<code>rem/vw/vh/vmin/vmax/clamp()</code>、媒体查询</li><li>CSS 变量 <code>--color</code> + <code>var()</code></li><li>装饰效果：<code>backdrop-filter</code>、<code>mask</code>、<code>clip-path</code>、<code>object-fit</code>、<code>aspect-ratio</code></li><li>现代能力：<code>@layer</code>、<code>@container</code>、原生嵌套、<code>:has()</code></li></ul>`
+    },
+    {
+      q: 'transition 和 animation 有什么区别？',
+      a: `<table><tr><th>对比项</th><th>transition</th><th>animation</th></tr>
+<tr><td>触发</td><td>需要属性变化（如 hover / class 切换）</td><td>可自动播放，也可状态控制</td></tr>
+<tr><td>关键帧</td><td>只有开始和结束两个状态</td><td>通过 <code>@keyframes</code> 定义多个关键帧</td></tr>
+<tr><td>循环 / 方向</td><td>不支持</td><td>支持 <code>infinite</code>、<code>alternate</code>、<code>reverse</code></td></tr>
+<tr><td>暂停控制</td><td>不可暂停</td><td><code>animation-play-state: paused</code></td></tr>
+<tr><td>适用场景</td><td>颜色、位移等简单过渡</td><td>复杂、循环、多步骤动画</td></tr></table>
+<pre><code>.box { transition: transform .3s ease; }
+.box:hover { transform: translateY(-4px); }
+
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.loading { animation: spin 1s linear infinite; }</code></pre>
+<p>性能优先选择 <code>transform/opacity</code>，避免动画中修改宽高、top/left 等布局属性。</p>`
+    },
+    {
+      q: '移动端适配有哪些方案？如何解决 1px 问题？',
+      a: `<h4>基础：viewport</h4>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+<h4>主流适配方案</h4>
+<ul><li><b>rem</b>：根据屏幕宽度动态设置 html 的 font-size（如 750 设计稿：<code>html{font-size:calc(100vw / 7.5)}</code>），配合 <code>postcss-pxtorem</code> 自动换算。</li><li><b>vw/vh</b>：使用 <code>postcss-px-to-viewport</code> 将 px 转 vw，写法直观。</li><li><b>媒体查询 + 弹性布局</b>：在断点处调整布局，适合响应式站点。</li><li><b>clamp()</b>：流式字体/间距，如 <code>font-size: clamp(14px, 3.6vw, 18px)</code>。</li></ul>
+<h4>1px 问题</h4>
+<p>高清屏 DPR &gt; 1 时，1px CSS 会渲染为多个物理像素，看起来偏粗。</p>
+<ul><li>伪元素 + <code>transform: scaleY(0.5)</code> 画边框（经典方案）。</li><li>直接使用 <code>0.5px</code>（部分设备支持）。</li><li>通过 viewport <code>initial-scale</code> 动态缩放方案（需整体适配）。</li><li>使用 box-shadow 实现细边框。</li></ul>
+<h4>其他注意点</h4>
+<ul><li>底部安全区：<code>padding-bottom: env(safe-area-inset-bottom)</code>。</li><li>图片：<code>object-fit: cover</code>，宽度 100%。</li><li>禁止字体缩放：<code>-webkit-text-size-adjust: 100%</code>。</li><li>点击高亮：<code>-webkit-tap-highlight-color: transparent</code>。</li></ul>`
+    },
+    {
+      q: '什么是 HTML 语义化？HTML5 有哪些新特性？对 SEO 有什么帮助？',
+      a: `<h4>常见语义标签</h4>
+<p><code>&lt;header&gt;</code>、<code>&lt;nav&gt;</code>、<code>&lt;main&gt;</code>、<code>&lt;article&gt;</code>、<code>&lt;section&gt;</code>、<code>&lt;aside&gt;</code>、<code>&lt;footer&gt;</code>、<code>&lt;figure&gt;</code>、<code>&lt;time&gt;</code> 等。</p>
+<h4>语义化的好处</h4>
+<ul><li>对 SEO 友好，搜索引擎更容易理解页面结构。</li><li>提升无障碍体验，读屏软件可识别页面区域。</li><li>代码可读性和可维护性更高，便于团队协作。</li><li>便于结构化样式和组件复用。</li></ul>
+<h4>HTML5 新增能力</h4>
+<ul><li>媒体：<code>&lt;video&gt;/&lt;audio&gt;</code>、<code>&lt;canvas&gt;</code>、<code>&lt;svg&gt;</code></li><li>表单：<code>type=email/date/number</code>、<code>placeholder</code>、<code>required</code>、<code>pattern</code>、表单校验 API</li><li>存储与离线：localStorage、IndexedDB、Service Worker</li><li>通信与性能：WebSocket、Web Worker、postMessage、requestAnimationFrame</li><li>其他：拖放 API、地理定位、文件 API、<code>data-*</code> 自定义属性</li></ul>
+<p><b>SEO 要点：</b>合理的标签结构、独立的 title 与 meta description、图片 alt、链接可抓取、语义化标题层级、关键内容服务端渲染，避免纯 JS 渲染导致首屏空白。</p>`
+    },
+    {
+      q: '从输入 URL 到页面渲染完成经历了什么？script 的 defer 和 async 有什么区别？',
+      a: `<h4>页面渲染流程</h4>
+<ol><li>解析 HTML 构建 <b>DOM 树</b></li><li>解析 CSS 构建 <b>CSSOM</b>；同步 CSS 会阻塞渲染</li><li>DOM 与 CSSOM 合成 <b>渲染树</b>（不包含 display:none、head 等不可见节点）</li><li><b>布局 Layout</b>：计算每个节点的几何位置尺寸</li><li><b>绘制 Paint</b>：生成绘制指令并分层</li><li><b>合成 Composite</b>：GPU 按层合成显示到屏幕</li></ol>
+<h4>script 的加载执行</h4>
+<table><tr><th>方式</th><th>下载</th><th>执行时机</th><th>是否阻塞解析</th></tr>
+<tr><td>普通 script</td><td>同步阻塞</td><td>下载后立即执行</td><td>是</td></tr>
+<tr><td>defer</td><td>并行</td><td>HTML 解析完成后、DOMContentLoaded 之前按顺序执行</td><td>否</td></tr>
+<tr><td>async</td><td>并行</td><td>下载完成后立即执行，不保证顺序</td><td>下载期间不阻塞，执行时短暂阻塞</td></tr></table>
+<ul><li>CSS 会阻塞 JS 执行（JS 可能读取样式），也会阻塞首屏渲染。</li><li><code>DOMContentLoaded</code>：HTML 解析完成且 defer 脚本执行完触发；<code>load</code>：图片、样式等全部资源加载完成触发。</li></ul>`
+    },
+    {
+      q: '图片底部为什么会有空隙？inline-block 元素之间的间隙如何解决？',
+      a: `<h4>img 底部空隙原因</h4><p>img 默认是行内替换元素，按 <code>vertical-align: baseline</code> 对齐；基线下方会留出字体下沉空间（descender），因此图片底部出现空隙。</p>
+<h4>解决方案</h4>
+<pre><code>img { display: block; }             /* 最常用 */
+img { vertical-align: top; }         /* 或 middle / bottom */
+.parent { font-size: 0; line-height: 0; } /* 消除基线空间 */</code></pre>
+<p><b>inline-block 间隙：</b>标签之间的换行符会被解析为空格（约 4px）。解决：父元素 <code>font-size:0</code>、使用 flex 布局、或去掉标签间空白。</p>`
+    },
+    {
+      q: '单行/多行文本溢出显示省略号怎么写？如何隐藏滚动条但保留滚动能力？',
+      a: `<h4>单行省略</h4>
+<pre><code>.single {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}</code></pre>
+<h4>多行省略</h4>
+<pre><code>.multi {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}</code></pre>
+<h4>隐藏滚动条但保留滚动</h4>
+<pre><code>.scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.scroll::-webkit-scrollbar { display: none; }</code></pre>
+<p><b>追问：</b>flex 子项内文本省略不生效时，需要给子项设置 <code>min-width: 0</code> 或 <code>overflow: hidden</code>。</p>`
+    },
+    {
+      q: '有哪些 CSS 性能优化和代码可维护性的实践？',
+      a: `<ul><li>减少选择器复杂度与过深层级，浏览器从右向左匹配选择器。</li><li>避免 <code>@import</code>（串行加载），使用 link 或构建工具内联关键 CSS。</li><li>动画使用 <code>transform/opacity</code> 走合成层，避免高频修改布局属性。</li><li>使用 CSS 变量统一主题，减少重复代码。</li><li>按需加载：路由级 CSS 拆分、组件 scoped；动态样式优先切换 class。</li><li>大列表优化：<code>content-visibility: auto</code>、<code>contain</code> 限制渲染范围。</li><li>字体：<code>font-display: swap</code> 避免文字长时间不可见。</li><li>组织方式：BEM、CSS Modules、Tailwind 等原子化方案，配合 stylelint 规范。</li></ul>`
+    }
+  ]
+},
+{
+  id: 'js', icon: '⚡', title: 'JavaScript', desc: '原型、闭包、this、异步、事件循环、手写实现与设计模式',
+  questions: [
+    {
+      q: 'JavaScript 有哪些数据类型？如何准确判断一个值的类型？',
+      a: `<h4>数据类型</h4>
+<ul><li>基本类型（7 种）：<code>undefined</code>、<code>null</code>、<code>boolean</code>、<code>number</code>、<code>string</code>、<code>symbol</code>、<code>bigint</code>，存储在栈中。</li><li>引用类型：<code>object</code>（Array、Function、Date、RegExp、Map、Set 等），变量保存引用地址，数据存储在堆中。</li></ul>
+<h4>类型判断</h4>
+<pre><code>typeof 1            // 'number'
+typeof 'a'          // 'string'
+typeof true         // 'boolean'
+typeof undefined    // 'undefined'
+typeof Symbol()     // 'symbol'
+typeof 1n           // 'bigint'
+typeof null         // 'object'  ← 历史遗留
+typeof (() =&gt; {})   // 'function'
+typeof []           // 'object'
+
+Array.isArray([])                     // true
+[] instanceof Array                   // true
+Object.prototype.toString.call([])    // '[object Array]'
+Object.prototype.toString.call(null)  // '[object Null]'
+Number.isNaN(NaN)                     // true，推荐替代全局 isNaN
+Object.is(NaN, NaN)                   // true
+Object.is(+0, -0)                     // false</code></pre>
+<p><b>追问：</b>为什么 <code>typeof null === 'object'</code>？早期 JS 用类型标签低三位表示类型，null 的标签全 0，与 object 冲突，为兼容保留至今。</p>`
+    },
+    {
+      q: '什么是原型和原型链？属性查找过程是怎样的？',
+      a: `<h4>三个核心概念</h4>
+<ul><li><code>prototype</code>：函数特有的属性，指向原型对象，用于实例共享方法/属性。</li><li><code>__proto__</code>（规范属性 <code>[[Prototype]]</code>，推荐用 <code>Object.getPrototypeOf</code> 读取）：每个对象都有，指向创建它的构造函数的 prototype；普通对象的原型是 Object.prototype。</li><li><code>constructor</code>：原型对象上的属性，指回构造函数。</li></ul>
+<h4>关系</h4>
+<pre><code>function Person(name){ this.name = name; }
+Person.prototype.say = function(){ console.log(this.name); };
+const p = new Person('Tom');
+
+p.__proto__ === Person.prototype;        // true
+Person.prototype.constructor === Person; // true
+Person.prototype.__proto__ === Object.prototype; // true
+Object.prototype.__proto__ === null;     // 原型链终点</code></pre>
+<h4>属性查找</h4>
+<p>访问属性时先查对象自身，没有则沿 <code>__proto__</code> 逐级向上查找，直到 <code>null</code>；找到即返回。原型链上的方法被所有实例共享，实例自身属性会屏蔽同名原型属性。</p>
+<p><b>注意：</b>实例共享原型上的引用类型属性会相互影响，所以状态放在构造函数内，方法放在原型上。</p>`
+    },
+    {
+      q: 'JavaScript 有哪些继承方式？最推荐哪种？',
+      a: `<h4>常见方式演进</h4>
+<ol><li><b>原型链继承</b>：<code>Child.prototype = new Parent()</code>；缺点：引用类型属性被所有实例共享，无法给父类传参。</li><li><b>构造函数继承</b>：<code>Parent.call(this, ...args)</code>；缺点：无法继承父类原型方法，每个实例重复创建方法。</li><li><b>组合继承</b>：原型链 + 构造函数；缺点：父类构造函数被调用两次。</li><li><b>寄生组合继承（ES5 最优）</b>：组合继承 + <code>Object.create(Parent.prototype)</code>，只调用一次父类构造函数。</li><li><b>class + extends</b>：ES6 语法糖，底层仍是原型继承，使用 <code>super</code> 调用父类。</li></ol>
+<pre><code>function inherit(Child, Parent) {
+  Child.prototype = Object.create(Parent.prototype);
+  Child.prototype.constructor = Child;
+}
+function Parent(name){ this.name = name; }
+Parent.prototype.say = function(){ console.log(this.name); };
+function Child(name, age){
+  Parent.call(this, name);
+  this.age = age;
+}
+inherit(Child, Parent);
+
+const c = new Child('Tom', 18);
+c.say();             // Tom
+c instanceof Parent; // true</code></pre>`
+    },
+    {
+      q: '什么是闭包？闭包的应用场景和内存泄漏风险？变量提升又是什么？',
+      a: `<h4>作用域</h4>
+<p>JavaScript 采用<b>词法作用域</b>：函数作用域在定义时确定，而非调用时确定。作用域链由内到外按定义位置逐级查找变量。</p>
+<h4>闭包</h4>
+<p>闭包是函数以及函数对其词法作用域的引用。内部函数可以访问外部函数作用域中的变量，即使外部函数已执行完毕。</p>
+<ul><li><b>应用</b>：封装私有变量、防抖节流缓存、柯里化、模块化、单例。</li><li><b>注意</b>：闭包会持有外部变量引用，未释放的定时器、事件监听可能造成内存泄漏，不再使用时手动清理。</li></ul>
+<h4>变量提升</h4>
+<ul><li><code>var</code> 声明提升到作用域顶部，初始化为 <code>undefined</code>；<code>function</code> 声明整体提升。</li><li><code>let/const</code> 也会被提升但处于<b>暂时性死区（TDZ）</b>，声明前访问会抛 ReferenceError。</li><li>函数表达式（<code>const fn = function(){}</code>）不会整体提升变量。</li></ul>
+<pre><code>console.log(a); // undefined
+var a = 1;
+console.log(b); // ReferenceError（TDZ）
+let b = 2;</code></pre>`
+    },
+    {
+      q: 'this 的指向规则有哪些？箭头函数和普通函数有什么区别？',
+      a: `<h4>绑定规则与优先级</h4>
+<ol><li><code>new</code> 调用：绑定到新创建的对象</li><li>显式绑定：<code>call / apply / bind</code> 指定的对象</li><li>隐式绑定：作为对象方法调用时指向该对象（<code>obj.fn()</code>）</li><li>默认绑定：普通函数直接调用，非严格模式指向 window，严格模式为 undefined</li></ol>
+<p>优先级：<code>new</code> &gt; 显式绑定 &gt; 隐式绑定 &gt; 默认绑定。</p>
+<h4>箭头函数</h4>
+<ul><li>没有自己的 this，使用定义位置所在外层作用域的 this（词法 this）。</li><li>不能被 new 调用（没有 prototype），没有自己的 arguments、super。</li><li>适合回调场景，不适合作为对象方法或需要动态 this 的场景。</li></ul>
+<pre><code>const obj = {
+  name: 'obj',
+  fn(){ return () =&gt; this.name; }
+};
+obj.fn()();  // 'obj'
+
+const fn = obj.fn;
+fn();        // this 丢失</code></pre>
+<p><b>追问：</b><code>setTimeout(obj.method, 100)</code> 把函数单独传递会丢失 this，需要 bind 或箭头函数包一层。</p>`
+    },
+    {
+      q: 'call、apply、bind 有什么区别？如何手写实现？',
+      a: `<h4>区别</h4>
+<ul><li><code>call(thisArg, a, b)</code>：立即调用，参数逐个传入。</li><li><code>apply(thisArg, [a, b])</code>：立即调用，参数以数组传入。</li><li><code>bind(thisArg, a)</code>：返回绑定 this 的新函数，不立即调用，可预设参数。</li></ul>
+<h4>手写实现</h4>
+<pre><code>Function.prototype.myCall = function(ctx, ...args) {
+  ctx = ctx == null ? (typeof window !== 'undefined' ? window : globalThis) : Object(ctx);
+  const key = Symbol('fn');
+  ctx[key] = this;
+  const result = ctx[key](...args);
+  delete ctx[key];
+  return result;
+};
+Function.prototype.myApply = function(ctx, args = []) {
+  return this.myCall(ctx, ...args);
+};
+Function.prototype.myBind = function(ctx, ...preset) {
+  const fn = this;
+  function bound(...args) {
+    return fn.apply(this instanceof bound ? this : ctx, [...preset, ...args]);
+  }
+  if (fn.prototype) bound.prototype = Object.create(fn.prototype);
+  return bound;
+};</code></pre>
+<p><b>追问：</b>bind 后的函数也能被 new 调用，此时 this 指向新实例，所以需要用 <code>this instanceof bound</code> 判断。</p>`
+    },
+    {
+      q: 'new 操作符做了什么？如何手写实现 new？',
+      a: `<h4>new 的四步</h4>
+<ol><li>创建一个空对象 obj</li><li>让对象的原型指向构造函数原型：<code>obj.__proto__ = Foo.prototype</code></li><li>执行构造函数，将 <code>this</code> 绑定到 obj，并传入参数</li><li>如果构造函数返回的是对象则返回该对象，否则返回 obj</li></ol>
+<pre><code>function myNew(Ctor, ...args) {
+  const obj = Object.create(Ctor.prototype);
+  const res = Ctor.apply(obj, args);
+  return (res !== null && typeof res === 'object') || typeof res === 'function' ? res : obj;
+}</code></pre>
+<p><b>追问：</b>箭头函数没有 prototype，不能作为构造函数；class 只能通过 new 调用，直接调用会报错。</p>`
+    },
+    {
+      q: '如何实现深拷贝和浅拷贝？JSON 深拷贝有哪些问题？',
+      a: `<h4>浅拷贝</h4>
+<ul><li><code>Object.assign({}, obj)</code>、对象展开 <code>{...obj}</code>、数组 <code>arr.slice()</code> / <code>[...arr]</code>。</li><li>只复制第一层，嵌套的引用类型仍然共享。</li></ul>
+<h4>深拷贝</h4>
+<ul><li><code>JSON.parse(JSON.stringify(obj))</code>：简单但有缺陷——函数、undefined、Symbol 丢失；Date 变字符串；RegExp 变空对象；NaN/Infinity 变 null；循环引用报错。</li><li><code>structuredClone(obj)</code>：现代浏览器支持，可处理循环引用、Date、Map/Set、TypedArray，但不支持函数、Symbol、DOM 节点。</li></ul>
+<pre><code>function deepClone(target, map = new WeakMap()) {
+  if (target === null || typeof target !== 'object') return target;
+  if (map.has(target)) return map.get(target);
+  if (target instanceof Date) return new Date(target);
+  if (target instanceof RegExp) return new RegExp(target);
+  const clone = Array.isArray(target) ? [] : {};
+  map.set(target, clone);
+  for (const key of Reflect.ownKeys(target)) {
+    clone[key] = deepClone(target[key], map);
+  }
+  if (target instanceof Map) {
+    target.forEach((v, k) => clone.set(deepClone(k, map), deepClone(v, map)));
+  }
+  if (target instanceof Set) {
+    target.forEach(v => clone.add(deepClone(v, map)));
+  }
+  return clone;
+}</code></pre>
+<p><b>亮点：</b>使用 <code>WeakMap</code> 解决循环引用且不阻止垃圾回收；<code>Reflect.ownKeys</code> 可获取 Symbol 键。</p>`
+    },
+    {
+      q: '防抖和节流有什么区别？分别适用什么场景？如何手写？',
+      a: `<h4>区别</h4>
+<ul><li><b>防抖（debounce）</b>：事件触发后延迟 n 毫秒执行，期间再次触发则重新计时；应用：搜索输入、窗口 resize、表单校验。</li><li><b>节流（throttle）</b>：单位时间内最多执行一次；应用：滚动监听、拖拽、鼠标移动。</li></ul>
+<pre><code>function debounce(fn, delay = 300) {
+  let timer = null;
+  const debounced = function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => { fn.apply(this, args); timer = null; }, delay);
+  };
+  debounced.cancel = () => { clearTimeout(timer); timer = null; };
+  return debounced;
+}
+
+function throttle(fn, interval = 300) {
+  let last = 0;
+  return function(...args) {
+    const now = Date.now();
+    if (now - last &gt;= interval) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}</code></pre>
+<p><b>追问：</b>防抖还有 immediate（首次立即执行）版本；节流可用时间戳或定时器实现，时间戳版首尾可能不触发，可加 trailing 逻辑。</p>`
+    },
+    {
+      q: '什么是事件循环？宏任务和微任务分别有哪些？',
+      a: `<h4>流程</h4>
+<ol><li>执行同步代码，直到调用栈为空</li><li>清空所有微任务队列</li><li>必要时执行渲染（requestAnimationFrame、样式布局、绘制）</li><li>从宏任务队列取出一个任务执行</li><li>重复以上循环</li></ol>
+<h4>常见任务分类</h4>
+<ul><li><b>宏任务</b>：<code>setTimeout/setInterval</code>、<code>MessageChannel</code>、I/O、UI 事件、<code>requestAnimationFrame</code>（渲染相关，位置特殊）。</li><li><b>微任务</b>：<code>Promise.then/catch/finally</code>、<code>queueMicrotask</code>、<code>MutationObserver</code>。</li><li>Node 中还有 <code>process.nextTick</code>（优先于 Promise 微任务）、<code>setImmediate</code>，事件循环分多个阶段。</li></ul>
+<pre><code>console.log(1);
+setTimeout(() =&gt; console.log(2), 0);
+Promise.resolve().then(() =&gt; console.log(3));
+console.log(4);
+// 输出：1 4 3 2
+
+async function fn() {
+  console.log('a');
+  await Promise.resolve();
+  console.log('b');
+}
+fn();
+console.log('c');
+// 输出：a c b（await 之后的代码进入微任务）</code></pre>
+<p><b>实战：</b>每个宏任务执行完都会清空微任务；微任务中继续产生微任务也会被一次性清空，注意避免死循环。</p>`
+    },
+    {
+      q: 'Promise 的核心特性和静态方法？如何手写 Promise.all？',
+      a: `<h4>核心机制</h4>
+<ul><li>三种状态：pending、fulfilled、rejected，状态一旦确定不可逆。</li><li><code>then</code> 返回新 Promise，支持链式调用；返回值会被包装为 Promise；异常会被后面最近的回调或 catch 捕获。</li><li>静态方法：<code>all</code>（全部成功）、<code>race</code>（最先完成）、<code>allSettled</code>（全部有结果）、<code>any</code>（任意成功）。</li><li><code>async/await</code> 是 Generator + 自动执行器的语法糖；await 之后的代码进入微任务。并发请求用 <code>Promise.all</code> 避免串行等待。</li></ul>
+<pre><code>Promise.myAll = function(iterable) {
+  return new Promise((resolve, reject) =&gt; {
+    const list = Array.from(iterable);
+    const result = new Array(list.length);
+    let count = 0;
+    if (!list.length) return resolve(result);
+    list.forEach((item, i) =&gt; {
+      Promise.resolve(item).then(val =&gt; {
+        result[i] = val;
+        if (++count === list.length) resolve(result);
+      }, reject);
+    });
+  });
+};</code></pre>
+<p><b>追问：</b>手写完整 Promise 需处理 then 的异步执行（微任务）、多次 then 注册（回调队列）、回调返回 Promise 时递归解析。</p>`
+    },
+    {
+      q: 'let、const、var 有什么区别？',
+      a: `<table><tr><th>特性</th><th>var</th><th>let</th><th>const</th></tr>
+<tr><td>作用域</td><td>函数作用域 / 全局</td><td>块级作用域</td><td>块级作用域</td></tr>
+<tr><td>变量提升</td><td>提升并初始化为 undefined</td><td>提升但存在暂时性死区</td><td>提升但存在暂时性死区</td></tr>
+<tr><td>重复声明</td><td>允许</td><td>不允许</td><td>不允许</td></tr>
+<tr><td>重新赋值</td><td>可以</td><td>可以</td><td>不可以（绑定不可变）</td></tr>
+<tr><td>全局声明</td><td>挂载到 window</td><td>不挂载 window</td><td>不挂载 window</td></tr></table>
+<ul><li><code>const</code> 保证绑定不可重新赋值，但引用类型的属性仍可修改；如需完全不可变可用 <code>Object.freeze</code>。</li><li>循环中 var 闭包会共享同一个变量，let 每次迭代创建新绑定。</li></ul>`
+    },
+    {
+      q: 'Set、Map、WeakMap、WeakSet 有什么区别和适用场景？',
+      a: `<h4>Set</h4>
+<ul><li>成员唯一，可存任意类型；通过 SameValueZero 比较（NaN 等于 NaN）。</li><li>常用 API：add/delete/has/clear/size，遍历 values/keys/entries/forEach。</li><li>应用：数组去重 <code>[...new Set(arr)]</code>、集合运算。</li></ul>
+<h4>Map</h4>
+<ul><li>键值对集合，<b>键可以是任意类型</b>（对象、函数等），普通对象键只能是字符串或 Symbol。</li><li>保持插入顺序，size 可直接获取，迭代性能好，频繁增删效率高于对象。</li><li>常用 API：set/get/has/delete/clear/forEach/entries。</li><li>与 Object 对比：对象适合结构固定、需要 JSON 序列化、键为字符串的场景；Map 适合频繁增删和任意键类型。</li></ul>
+<h4>WeakMap / WeakSet</h4>
+<ul><li>键/成员必须是对象，且是<b>弱引用</b>，不影响垃圾回收。</li><li>不可遍历、没有 size。</li><li>应用场景：给 DOM/对象关联缓存数据、私有属性、深拷贝循环引用处理（WeakMap）。</li></ul>`
+    },
+    {
+      q: '常用数组方法有哪些？哪些会改变原数组？sort 和 reduce 的细节？',
+      a: `<h4>会改变原数组的方法</h4>
+<p><code>push</code>、<code>pop</code>、<code>shift</code>、<code>unshift</code>、<code>splice</code>、<code>sort</code>、<code>reverse</code>、<code>fill</code>、<code>copyWithin</code>。</p>
+<h4>不改变原数组的方法</h4>
+<p><code>slice</code>、<code>concat</code>、<code>map</code>、<code>filter</code>、<code>reduce</code>、<code>flat</code>、<code>flatMap</code>、<code>join</code>、<code>indexOf</code>、<code>find</code>、<code>some</code>、<code>every</code>、<code>toSorted</code>（ES2023）等。</p>
+<h4>高频细节</h4>
+<ul><li><code>slice(start, end)</code>：截取返回新数组；<code>splice(start, deleteCount, ...items)</code>：删除/插入/替换并返回被删除项。</li><li><code>map</code>：映射返回等长新数组；<code>filter</code>：过滤；<code>forEach</code>：无返回值，不能用 break（可用 some/every 提前终止）。</li><li><code>reduce((acc, cur, index, arr) =&gt; acc, initialValue)</code>：聚合；不传初始值时 acc 为第一项。</li><li><code>sort((a, b) =&gt; a - b)</code>：默认按字符串 Unicode 排序，数字排序必须传比较函数；现代规范要求稳定排序。</li><li><code>some/every</code>：存在/全部满足；<code>find/findIndex</code>：返回第一个匹配元素/索引。</li></ul>`
+    },
+    {
+      q: '== 和 === 有什么区别？隐式类型转换规则？浮点数精度问题如何处理？',
+      a: `<h4>== 转换规则（简化）</h4>
+<ul><li><code>null == undefined</code> 为 true，其他类型与它们比较均为 false。</li><li>布尔值与任意类型比较，先将布尔值转为 number。</li><li>number 与 string 比较，string 转 number。</li><li>对象与基本类型比较，对象调用 <code>Symbol.toPrimitive</code>（无则 valueOf、再 toString）转为原始值。</li><li>推荐始终使用 <code>===</code>，避免歧义。</li></ul>
+<pre><code>null == undefined   // true
+null === undefined  // false
+NaN == NaN          // false
+0 == ''             // true
+0 == false          // true
+'' == false         // true
+[] == false         // true
+[] == ![]           // true（![] 为 false，[] 转 '' 转 0）
+[] + {}             // '[object Object]'
+({}) + []           // '[object Object]'</code></pre>
+<h4>浮点数精度</h4>
+<p><code>0.1 + 0.2 !== 0.3</code>（IEEE 754 双精度二进制无法精确表示）。判断可用 <code>Math.abs(a - b) &lt; Number.EPSILON</code>；金额计算建议放大为整数运算，超大整数使用 <code>BigInt</code>。</p>`
+    },
+    {
+      q: '事件流有几个阶段？什么是事件委托？有哪些注意点？',
+      a: `<h4>事件流三阶段</h4>
+<ol><li>捕获阶段：从 window 自上而下传播到目标元素</li><li>目标阶段：触发目标元素上的监听器</li><li>冒泡阶段：从目标元素自下而上传播到 window</li></ol>
+<p><code>addEventListener(type, fn, captureOrOptions)</code>，第三参数为 true 或 <code>{capture:true}</code> 表示捕获；<code>{once:true}</code> 只触发一次；<code>{passive:true}</code> 提升滚动性能。</p>
+<h4>事件委托</h4>
+<p>利用冒泡机制在父元素上监听事件，通过 <code>e.target</code> 判断来源。<b>优点</b>：减少监听器数量、内存占用低、动态添加子元素自动生效。<b>注意</b>：<code>focus/blur/mouseenter/mouseleave/scroll</code> 不冒泡，可用 <code>focusin/focusout/mouseover</code> 替代，或在捕获阶段监听。</p>
+<h4>阻止行为</h4>
+<ul><li><code>e.stopPropagation()</code>：阻止继续传播；<code>stopImmediatePropagation()</code> 同时阻止同元素其他监听器。</li><li><code>e.preventDefault()</code>：阻止默认行为。</li><li>原生 DOM 中 return false 无效（仅 jQuery 有效）。</li></ul>`
+    },
+    {
+      q: '什么是同源策略？跨域有哪些解决方案？',
+      a: `<h4>同源策略</h4>
+<p>协议、域名、端口三者必须完全相同。同源策略限制 JS 读取跨域资源（主要是 fetch/XHR、Cookie、DOM 访问），但图片、脚本等标签加载不受限。</p>
+<h4>常用跨域方案</h4>
+<ul><li><b>CORS（主流）</b>：服务端返回 <code>Access-Control-Allow-Origin</code> 等响应头。非简单请求会先发起 <code>OPTIONS</code> 预检；携带 Cookie 需前端 <code>withCredentials: true</code> 且响应头 <code>Access-Control-Allow-Credentials: true</code>，此时 Origin 不能为 *。</li><li><b>代理</b>：开发环境 devServer proxy / Nginx 反向代理，浏览器请求同源服务器，再由服务器转发（生产常用）。</li><li><b>JSONP</b>：利用 script 标签不受同源限制，只能 GET，通过回调函数接收数据，需服务端配合，已较少使用。</li><li><b>postMessage</b>：不同窗口/iframe 之间的跨域通信。</li><li><b>WebSocket</b>：不受同源策略限制，服务端可通过 Origin 校验来源。</li></ul>`
+    },
+    {
+      q: 'fetch 和 axios 有什么区别？axios 拦截器如何封装？如何取消请求？',
+      a: `<table><tr><th>特性</th><th>XHR</th><th>fetch</th><th>axios</th></tr>
+<tr><td>API 风格</td><td>回调事件</td><td>Promise</td><td>Promise</td></tr>
+<tr><td>状态码处理</td><td>手动</td><td>4xx/5xx 仍 resolve，需判断 res.ok</td><td>默认非 2xx reject</td></tr>
+<tr><td>Cookie</td><td>同源自动携带</td><td>默认不携带，需 credentials</td><td>需 withCredentials</td></tr>
+<tr><td>拦截器 / 取消</td><td>需自行封装</td><td>需自行封装，取消用 AbortController</td><td>内置拦截器、取消机制</td></tr></table>
+<h4>axios 拦截器</h4>
+<pre><code>axios.interceptors.request.use(config =&gt; {
+  config.headers.Authorization = 'Bearer ' + token;
+  return config;
+});
+axios.interceptors.response.use(
+  res =&gt; res.data,
+  err =&gt; {
+    if (err.response && err.response.status === 401) {
+      // 跳转登录
+    }
+    return Promise.reject(err);
+  }
+);</code></pre>
+<p><b>取消请求：</b>使用 <code>AbortController</code>，请求配置 <code>signal: controller.signal</code>；切换路由或重复请求时常用。</p>`
+    },
+    {
+      q: '常见的内存泄漏场景有哪些？垃圾回收机制是怎样的？',
+      a: `<h4>常见内存泄漏场景</h4>
+<ul><li>未清理的定时器（<code>setInterval</code> 未 clear）、遗忘的事件监听器。</li><li>闭包长期持有大对象引用，即使不再使用。</li><li>全局变量意外创建（未声明直接赋值）或挂在 window 上的大对象。</li><li>DOM 节点已移除但 JS 仍保存引用。</li><li>缓存无限增长，未设置过期或清理策略。</li></ul>
+<h4>垃圾回收</h4>
+<ul><li><b>引用计数</b>：引用为 0 回收；无法解决循环引用（早期 IE 常见泄漏）。</li><li><b>标记清除</b>：从根对象出发标记可达对象，清除不可达对象，V8 主流算法。</li><li><b>分代回收（V8）</b>：新生代使用 Scavenge（复制存活对象，空间小、回收快）；老生代使用 Mark-Sweep + Mark-Compact（标记清除 + 标记整理减少碎片），采用增量/并发标记减少停顿。</li><li>WeakMap、WeakSet、WeakRef 不阻止对象被回收。</li></ul>
+<h4>排查方式</h4>
+<p>Chrome DevTools Memory 面板：Heap Snapshot 对比、Allocation Timeline、Performance 录制。编码上注意及时销毁副作用、置空引用、使用弱引用。</p>`
+    },
+    {
+      q: 'CommonJS、AMD、CMD、ES Module 有什么区别？',
+      a: `<ul><li><b>CommonJS（Node）</b>：<code>require</code> 同步加载，<code>module.exports / exports</code>；运行时加载，导出值是值的拷贝（基本类型）；多见于服务端和打包工具处理的代码。</li><li><b>AMD（RequireJS）</b>：<code>define/require</code> 异步加载，依赖前置，浏览器环境。</li><li><b>CMD（SeaJS）</b>：<code>define</code>，依赖就近、延迟执行。</li><li><b>UMD</b>：兼容 CommonJS、AMD、全局变量的通用封装。</li><li><b>ES Module（ESM）</b>：<code>import/export</code>，编译时静态分析，支持 tree-shaking；导出是引用绑定（实时值）；默认严格模式；<code>import()</code> 动态导入返回 Promise。</li></ul>
+<pre><code>// 动态按需加载
+const module = await import('./heavy.js');
+
+// 仅执行副作用，不导出
+import './side-effect.js';</code></pre>
+<p><b>循环依赖：</b>CommonJS 返回未完成导出的缓存对象（可能为 undefined）；ESM 使用实时绑定，函数声明可正常访问，但访问未初始化的 const/let 会报错。</p>`
+    },
+    {
+      q: '手写：数组扁平化、数组去重、函数柯里化。',
+      a: `<h4>数组扁平化</h4>
+<pre><code>function flatten(arr, depth = Infinity) {
+  return arr.reduce((acc, item) =&gt; {
+    if (Array.isArray(item) && depth &gt; 0) {
+      acc.push(...flatten(item, depth - 1));
+    } else {
+      acc.push(item);
+    }
+    return acc;
+  }, []);
+}
+// 原生：arr.flat(Infinity)</code></pre>
+<h4>数组去重</h4>
+<pre><code>function unique(arr) {
+  return Array.from(new Set(arr));
+}
+// 对象数组按 key 去重
+function uniqueBy(arr, key) {
+  const map = new Map();
+  arr.forEach(item =&gt; { if (!map.has(item[key])) map.set(item[key], item); });
+  return [...map.values()];
+}</code></pre>
+<h4>函数柯里化</h4>
+<pre><code>function curry(fn) {
+  return function curried(...args) {
+    if (args.length &gt;= fn.length) return fn.apply(this, args);
+    return (...rest) =&gt; curried.apply(this, args.concat(rest));
+  };
+}
+const add = curry((a, b, c) =&gt; a + b + c);
+add(1)(2)(3); // 6
+add(1, 2)(3); // 6</code></pre>`
+    },
+    {
+      q: 'Object.defineProperty 和 Proxy 有什么区别？',
+      a: `<table><tr><th>对比</th><th>Object.defineProperty</th><th>Proxy</th></tr>
+<tr><td>拦截粒度</td><td>属性级别，需遍历对象属性</td><td>对象级别，可拦截任意操作</td></tr>
+<tr><td>新增/删除属性</td><td>Vue2 无法感知，需 Vue.set</td><td>可以拦截</td></tr>
+<tr><td>数组索引/长度</td><td>需重写数组方法</td><td>可直接拦截</td></tr>
+<tr><td>支持操作</td><td>主要是 get/set</td><td>get/set/deleteProperty/has/ownKeys/apply/construct 等 13 种</td></tr>
+<tr><td>兼容性</td><td>IE9+</td><td>无法 polyfill，现代浏览器支持</td></tr>
+<tr><td>性能</td><td>逐个属性定义，初始化成本高</td><td>惰性代理，初始化更优</td></tr></table>
+<pre><code>const raw = { count: 0 };
+const obj = new Proxy(raw, {
+  get(target, key, receiver) {
+    console.log('get', key);
+    return Reflect.get(target, key, receiver);
+  },
+  set(target, key, value, receiver) {
+    console.log('set', key, value);
+    return Reflect.set(target, key, value, receiver);
+  }
+});
+obj.count++; // 触发 get count、set count</code></pre>
+<p><b>Vue2 / Vue3 对应：</b>defineProperty 用于 Vue2 响应式；Proxy 用于 Vue3 响应式。Reflect 保证 proxy 上默认行为与 receiver 的正确传递。</p>`
+    },
+    {
+      q: '什么是严格模式？有哪些主要变化？',
+      a: `<ul><li>变量必须声明，禁止隐式创建全局变量（报错）。</li><li>普通函数直接调用时 this 为 undefined，不再指向 window。</li><li>禁止重复参数名、删除不可删除属性、使用 with 语句、八进制字面量。</li><li>函数内修改参数不会同步 arguments（非严格模式会双向同步）。</li><li>保留字不能作为变量名，eval 有自己的作用域。</li><li>给只读属性赋值会抛出异常而非静默失败。</li></ul>
+<p>使用方式：在脚本或函数顶部加 <code>'use strict'</code>；ES Module 和 class 内部默认启用严格模式。</p>`
+    },
+    {
+      q: '异步编程的演进过程？前端常见错误如何捕获？',
+      a: `<h4>异步编程演进</h4>
+<ol><li><b>回调函数</b>：简单但嵌套过深产生回调地狱，错误分散。</li><li><b>Promise</b>：链式调用、统一错误捕获 catch、状态不可逆。</li><li><b>Generator + 执行器</b>：可暂停函数执行，配合 co 库实现同步写法。</li><li><b>async/await</b>：基于 Promise + Generator 的语法糖，用同步方式写异步，try/catch 捕获错误。</li></ol>
+<h4>错误处理</h4>
+<ul><li>同步错误：<code>try/catch</code>；异步回调错误需在回调内捕获或通过 Promise reject。</li><li>Promise 链末尾加 <code>catch</code>；全局监听 <code>window.onunhandledrejection</code>。</li><li>资源加载错误不冒泡，需要 <code>window.addEventListener('error', handler, true)</code> 在捕获阶段监听。</li><li>框架层：Vue 有 <code>errorCaptured</code> / <code>app.config.errorHandler</code>；React 有 ErrorBoundary。</li><li>注意 async 函数中未 try/catch 的错误会变成 rejected Promise。</li></ul>`
+    },
+    {
+      q: '手写发布订阅模式（EventEmitter）。',
+      a: `<pre><code>class EventEmitter {
+  constructor() {
+    this.events = new Map();
+  }
+  on(event, fn) {
+    if (!this.events.has(event)) this.events.set(event, []);
+    this.events.get(event).push(fn);
+    return this;
+  }
+  once(event, fn) {
+    const wrapper = (...args) =&gt; {
+      this.off(event, wrapper);
+      fn(...args);
+    };
+    wrapper.origin = fn;
+    return this.on(event, wrapper);
+  }
+  off(event, fn) {
+    const list = this.events.get(event);
+    if (!list) return this;
+    if (!fn) {
+      this.events.delete(event);
+    } else {
+      this.events.set(event, list.filter(item =&gt; item !== fn && item.origin !== fn));
+    }
+    return this;
+  }
+  emit(event, ...args) {
+    const list = [...(this.events.get(event) || [])];
+    list.forEach(fn =&gt; fn(...args));
+    return this;
+  }
+}</code></pre>
+<p><b>应用：</b>Vue 的 EventBus、Node 的 events 模块、组件通信、跨模块解耦。</p>`
+    }
+  ]
+},
+{
+  id: 'ts', icon: '🔷', title: 'TypeScript', desc: '类型系统、泛型、工具类型、类型编程与工程配置',
+  questions: [
+    {
+      q: 'TypeScript 是什么？和 JavaScript 是什么关系？编译过程是怎样的？',
+      a: `<h4>定位</h4>
+<p>TypeScript 是 JavaScript 的超集，在 JS 基础上增加静态类型系统、接口、泛型、枚举、装饰器等，最终通过 tsc / esbuild / swc 编译为 JS 运行。</p>
+<h4>核心特点</h4>
+<ul><li><b>静态类型检查</b>：编译阶段发现类型错误。</li><li><b>类型擦除</b>：类型注解在运行时不存在，编译后只保留 JS 逻辑。</li><li><b>渐进式</b>：可以逐文件迁移，支持 any 和 JS 文件混用。</li><li>编译器只做类型检查与转译，不做运行时类型验证（接口数据仍需运行时校验）。</li></ul>
+<pre><code>// 编译前
+function add(a: number, b: number): number { return a + b; }
+// 编译后（类型被擦除）
+function add(a, b) { return a + b; }</code></pre>
+<p><b>编译流程：</b>解析源码生成 AST → 类型检查（符号解析、类型推断与校验）→ 输出 JS + 可选 d.ts + sourcemap。</p>`
+    },
+    {
+      q: 'TypeScript 基础类型有哪些？什么是类型推断和类型断言？',
+      a: `<h4>基础类型</h4>
+<pre><code>let isDone: boolean = false;
+let age: number = 18;
+let name: string = 'Tom';
+let nums: number[] = [1, 2];
+let tuple: [string, number] = ['a', 1];
+let u: undefined = undefined;
+let n: null = null;
+let obj: object = {};
+let notSure: unknown = 4;
+let anyVal: any = 'x';
+let fn: (a: number) =&gt; void;
+
+// 联合类型和字面量
+type Direction = 'up' | 'down' | 'left' | 'right';
+let dir: Direction = 'up';
+
+// 类型推断：不写类型时 TS 自动推导
+let count = 10;          // number
+let arr = [1, 'a'];      // (string | number)[]</code></pre>
+<h4>类型推断</h4>
+<p>没有显式标注时，TS 会根据赋值和上下文自动推导类型。多数场景不需要写冗余类型，但函数参数、返回值、公共接口建议显式声明。</p>
+<h4>类型断言</h4>
+<ul><li><code>value as string</code>：告诉编译器你确定类型，不做运行时检查。</li><li><code>value!</code>：非空断言，排除 null/undefined。</li><li>双重断言 <code>value as unknown as string</code> 绕过类型检查，慎用。</li><li><code>as const</code>：字面量常量断言，用于收窄类型、得到 readonly 元组/对象。</li></ul>`
+    },
+    {
+      q: 'interface 和 type 有什么区别？分别适合什么场景？',
+      a: `<table><tr><th>对比</th><th>interface</th><th>type</th></tr>
+<tr><td>定义范围</td><td>对象、函数、类成员等形状</td><td>任意类型别名：联合、元组、原始类型、映射类型等</td></tr>
+<tr><td>声明合并</td><td>同名 interface 自动合并（declaration merging）</td><td>同名 type 不允许重复声明</td></tr>
+<tr><td>扩展方式</td><td><code>extends</code> 继承多个接口</td><td>通过 <code>&amp;</code> 交叉类型组合</td></tr>
+<tr><td>类实现</td><td>class 可 implements interface</td><td>对象类型别名也可以 implements，但联合类型不行</td></tr>
+<tr><td>典型用法</td><td>公共 API、第三方库类型扩展、对象结构</td><td>联合类型、工具类型、条件/映射类型</td></tr></table>
+<pre><code>interface User { id: number; name: string; }
+interface User { age?: number; } // 声明合并
+
+type ID = string | number;
+type Admin = User &amp; { role: 'admin' };
+
+interface Person extends User { email: string; }</code></pre>
+<p><b>建议：</b>对象结构优先 interface（报错信息更清晰、易扩展）；需要联合、元组、映射、条件类型时使用 type。</p>`
+    },
+    {
+      q: 'any、unknown、never、void 有什么区别？',
+      a: `<table><tr><th>类型</th><th>含义</th><th>特点</th></tr>
+<tr><td>any</td><td>跳过类型检查</td><td>可赋值给任意类型，任意操作不报错，容易污染类型，尽量避免</td></tr>
+<tr><td>unknown</td><td>类型安全版的 any</td><td>可接受任意值，但使用前必须收窄（typeof / 断言），推荐替代 any</td></tr>
+<tr><td>never</td><td>永不存在的值</td><td>绝不可能返回/发生，如抛错函数、死循环、穷尽检查；是所有类型的子类型</td></tr>
+<tr><td>void</td><td>无返回值</td><td>函数返回 undefined；strictNullChecks 下 undefined 可赋值给 void</td></tr></table>
+<pre><code>function fail(msg: string): never { throw new Error(msg); }
+function assertNever(x: never): never { throw new Error('Unexpected: ' + x); }
+
+function handle(x: unknown) {
+  if (typeof x === 'string') x.toUpperCase(); // 收窄后才可安全使用
+}</code></pre>`
+    },
+    {
+      q: '联合类型、交叉类型和类型守卫怎么用？',
+      a: `<h4>联合类型 | 与交叉类型 &amp;</h4>
+<pre><code>type A = { a: string };
+type B = { b: number };
+type AB = A &amp; B;        // { a: string; b: number }
+type U = string | number;
+
+function getLen(x: string | number): number {
+  if (typeof x === 'string') return x.length;
+  return x.toFixed().length;
+}</code></pre>
+<h4>类型收窄（类型守卫）方式</h4>
+<ul><li><code>typeof</code>：判断原始类型（注意 null 为 object）。</li><li><code>instanceof</code>：判断类实例 / 内建对象。</li><li><code>in</code>：判断属性是否存在，适合区分对象联合。</li><li><b>自定义类型守卫</b>：返回类型谓词 <code>参数 is 类型</code>。</li><li><b>可辨识联合</b>：每个接口有共同的字面量 type 字段，配合 switch 自动收窄，并用 never 做穷尽检查。</li></ul>
+<pre><code>interface Cat { type: 'cat'; meow(): void; }
+interface Dog { type: 'dog'; bark(): void; }
+type Pet = Cat | Dog;
+
+function isDog(pet: Pet): pet is Dog {
+  return pet.type === 'dog';
+}
+
+function makeSound(pet: Pet) {
+  switch (pet.type) {
+    case 'cat': pet.meow(); break;
+    case 'dog': pet.bark(); break;
+    default: assertNever(pet);
+  }
+}</code></pre>`
+    },
+    {
+      q: '什么是泛型？泛型约束、keyof 和默认类型怎么用？',
+      a: `<p>泛型让类型成为参数，实现逻辑复用的同时保留精确的类型信息。</p>
+<pre><code>// 函数泛型
+function identity&lt;T&gt;(arg: T): T { return arg; }
+
+// 约束：T 必须有 length 属性
+function getLength&lt;T extends { length: number }&gt;(x: T): number {
+  return x.length;
+}
+
+// 默认类型
+interface Box&lt;T = string&gt; { value: T; }
+
+// 泛型类
+class Stack&lt;T&gt; {
+  private items: T[] = [];
+  push(item: T) { this.items.push(item); }
+  pop(): T | undefined { return this.items.pop(); }
+}
+
+// keyof 约束：K 必须是 T 的键，返回值是对应属性类型
+function getProperty&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K] {
+  return obj[key];
+}</code></pre>
+<ul><li><code>keyof T</code>：获取对象所有键的联合类型。</li><li><code>T[K]</code>：索引访问类型，能精确得到属性类型。</li><li>泛型约束使用 <code>extends</code> 限制可传入类型，提升类型安全。</li><li>常见泛型：<code>Array&lt;T&gt;</code>、<code>Promise&lt;T&gt;</code>、<code>Record&lt;K, V&gt;</code>。</li></ul>`
+    },
+    {
+      q: '常用工具类型有哪些？能否手写 Partial、Pick、Omit？',
+      a: `<h4>内置工具类型</h4>
+<ul><li><code>Partial&lt;T&gt;</code>：所有属性变可选</li><li><code>Required&lt;T&gt;</code>：所有属性变必选</li><li><code>Readonly&lt;T&gt;</code>：所有属性只读</li><li><code>Pick&lt;T, K&gt;</code>：选取指定属性</li><li><code>Omit&lt;T, K&gt;</code>：排除指定属性</li><li><code>Record&lt;K, V&gt;</code>：构造键为 K 值为 V 的类型</li><li><code>Exclude&lt;T, U&gt;</code> / <code>Extract&lt;T, U&gt;</code>：从联合类型中排除/提取</li><li><code>NonNullable&lt;T&gt;</code>：排除 null 和 undefined</li><li><code>ReturnType&lt;T&gt;</code> / <code>Parameters&lt;T&gt;</code>：取函数返回值/参数类型</li><li><code>Awaited&lt;T&gt;</code>：递归解包 Promise 类型</li></ul>
+<pre><code>interface User { id: number; name: string; age?: number; }
+type UserPreview = Pick&lt;User, 'id' | 'name'&gt;;
+type UserForm = Omit&lt;User, 'id'&gt;;
+type PartialUser = Partial&lt;User&gt;;
+type Dict = Record&lt;string, number&gt;;
+
+// 手写工具类型
+type MyPartial&lt;T&gt; = { [K in keyof T]?: T[K] };
+type MyPick&lt;T, K extends keyof T&gt; = { [P in K]: T[P] };
+type MyOmit&lt;T, K extends keyof any&gt; = Pick&lt;T, Exclude&lt;keyof T, K&gt;&gt;;</code></pre>`
+    },
+    {
+      q: '枚举 enum 有哪些类型？和字面量联合类型相比有什么优缺点？',
+      a: `<pre><code>enum Direction { Up, Down, Left, Right } // 数字枚举，默认从 0 自增
+enum Status { Success = 'success', Fail = 'fail' } // 字符串枚举
+const enum Color { Red = 1, Green = 2 } // 常量枚举，编译时内联
+
+console.log(Direction.Up);    // 0
+console.log(Direction[0]);    // 'Up'（数字枚举支持反向映射）</code></pre>
+<ul><li>数字枚举支持反向映射，字符串枚举不支持。</li><li>缺点：编译后生成额外运行时对象，增加体积，且相对不容易被 tree-shaking。</li><li>现代实践常用联合字面量类型替代：<code>type Status = 'success' | 'fail'</code>，更轻量、更符合类型擦除理念。</li><li>异构枚举（数字 + 字符串混用）不推荐；<code>const enum</code> 在 <code>isolatedModules</code> 下使用受限。</li></ul>`
+    },
+    {
+      q: 'TypeScript 函数重载怎么实现？',
+      a: `<pre><code>function greet(name: string): string;
+function greet(name: string, age: number): string;
+function greet(name: string, age?: number): string {
+  return age === undefined ? 'Hi ' + name : 'Hi ' + name + ', ' + age;
+}</code></pre>
+<p>函数重载由多个重载签名 + 一个实现签名组成，实现签名对外不可见；调用时按重载签名逐个匹配。</p>
+<ul><li>常见场景：入参类型不同，返回值类型也不同。</li><li>重载签名必须与实现签名兼容。</li><li>也可以使用联合类型 + 条件类型实现类似效果。</li></ul>`
+    },
+    {
+      q: 'TypeScript 中类和访问修饰符有哪些？abstract 和 implements 怎么用？',
+      a: `<pre><code>interface Serializable { serialize(): string; }
+
+abstract class Animal {
+  protected name: string;
+  constructor(name: string) { this.name = name; }
+  abstract speak(): void; // 子类必须实现
+}
+
+class Dog extends Animal implements Serializable {
+  private readonly logo = 'dog';
+  constructor(name: string, public age: number) { // 参数属性
+    super(name);
+  }
+  speak() { console.log(this.name); }
+  serialize() { return JSON.stringify(this); }
+}</code></pre>
+<ul><li><code>public</code>（默认）、<code>private</code>（仅类内部）、<code>protected</code>（类及子类）。</li><li><code>readonly</code>：只读属性，只能在声明或构造函数中赋值。</li><li><code>abstract</code>：抽象类和抽象方法，不能实例化，必须由子类实现。</li><li><code>static</code>：静态成员属于类本身，通过类名访问。</li><li><code>extends</code> 单继承类；<code>implements</code> 实现多个接口。</li><li>注意 TS 的 private/protected 只在编译期生效，运行时可用下标访问；需要真正私有可使用 JS 的 <code>#private</code> 字段。</li></ul>`
+    },
+    {
+      q: '装饰器是什么？有哪些类型？执行顺序如何？',
+      a: `<pre><code>export function Log(target: any, key: string, descriptor: PropertyDescriptor) {
+  const origin = descriptor.value;
+  descriptor.value = function(...args: any[]) {
+    console.log('call', key, args);
+    return origin.apply(this, args);
+  };
+}
+
+class Demo {
+  @Log
+  add(a: number, b: number) { return a + b; }
+}</code></pre>
+<ul><li>装饰器是特殊声明，本质是编译期执行的高阶函数，用来扩展类及其成员的行为。</li><li>类型：类装饰器、方法/属性/访问器装饰器、参数装饰器。</li><li>执行顺序：实例成员 → 静态成员 → 构造器 → 类；同类型多个装饰器从下到上依次执行。</li><li>目前需在 tsconfig 开启 <code>experimentalDecorators</code>；TC39 Stage 3 标准装饰器在语法和语义上略有差异。</li><li>应用场景：NestJS 依赖注入、TypeORM 实体映射、Angular 组件、日志埋点、权限校验。</li></ul>`
+    },
+    {
+      q: '条件类型、infer、映射类型和模板字面量类型怎么用？',
+      a: `<pre><code>// 条件类型
+type IsString&lt;T&gt; = T extends string ? true : false;
+
+// infer 提取类型
+type UnwrapArray&lt;T&gt; = T extends (infer U)[] ? U : never;
+type FirstArg&lt;T&gt; = T extends (a: infer A, ...rest: any[]) =&gt; any ? A : never;
+
+// 映射类型 + key 重映射
+type Getters&lt;T&gt; = {
+  [K in keyof T as 'get' + Capitalize&lt;K &amp; string&gt;]: () =&gt; T[K];
+};
+
+// 递归类型
+type DeepReadonly&lt;T&gt; = {
+  readonly [K in keyof T]: T[K] extends object ? DeepReadonly&lt;T[K]&gt; : T[K];
+};
+
+// 模板字面量类型
+type EventName&lt;T extends string&gt; = 'on' + Capitalize&lt;T&gt;;
+type ClickEvent = EventName&lt;'click'&gt;; // 'onClick'</code></pre>
+<ul><li>条件类型在裸类型参数上会进行分配式处理（Distributive），可用 <code>[T] extends [U]</code> 阻止分发。</li><li><code>infer</code> 只能出现在 extends 子句中，用于声明待推断的类型变量。</li><li><code>as</code> 子句可重映射键，配合模板字面量类型批量生成新类型。</li><li>过度复杂的类型编程会降低可读性和编译性能，业务中够用即可。</li></ul>`
+    },
+    {
+      q: 'tsconfig.json 常用配置有哪些？',
+      a: `<pre><code>{
+  "compilerOptions": {
+    "target": "ES2020",            // 编译输出目标
+    "module": "ESNext",            // 模块规范
+    "moduleResolution": "bundler", // 模块解析策略
+    "lib": ["ES2020", "DOM"],
+    "strict": true,                // 启用全部严格检查
+    "noImplicitAny": true,         // 禁止隐式 any
+    "strictNullChecks": true,      // null/undefined 严格检查
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "esModuleInterop": true,       // 兼容 CommonJS 默认导入
+    "skipLibCheck": true,          // 跳过依赖 d.ts 检查，提速
+    "isolatedModules": true,       // 适配 esbuild/swc 单文件转译
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] },
+    "types": ["vite/client"],
+    "experimentalDecorators": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
+}</code></pre>
+<ul><li><code>strict</code> 是一组严格开关的集合，核心是 <code>strictNullChecks</code>、<code>noImplicitAny</code>、<code>strictFunctionTypes</code>。</li><li>Vite 项目里 esbuild 不做类型检查，需要单独执行 <code>tsc --noEmit</code> 或 <code>vue-tsc --noEmit</code>。</li><li><code>paths</code> + <code>baseUrl</code> 配置路径别名，需同步配置打包工具与 IDE。</li></ul>`
+    },
+    {
+      q: '模块、命名空间和声明文件（.d.ts）有什么区别？',
+      a: `<pre><code>// 自定义模块声明
+declare module '*.vue' {
+  import { DefineComponent } from 'vue';
+  const component: DefineComponent&lt;{}, {}, any&gt;;
+  export default component;
+}
+
+declare module 'some-lib';
+
+// 扩展全局类型
+declare global {
+  interface Window { __APP_ENV__: string; }
+}
+
+declare function myPlugin(): void;</code></pre>
+<ul><li>ES Module + <code>import/export</code> 是现代推荐方式；<code>namespace</code>（旧称内部模块）现在主要用于声明文件或历史代码组织。</li><li><code>.d.ts</code> 只包含类型声明，不产生运行时代码，用于第三方库类型补全（<code>@types/*</code>）或自定义类型声明。</li><li>模块解析由 <code>moduleResolution</code> 决定（node / bundler 等），别名由 <code>paths</code> 控制。</li><li><code>declare</code> 用于向编译器声明外部存在的变量/函数/模块，不做实现。</li></ul>`
+    },
+    {
+      q: '什么是结构化类型系统？类型兼容性如何判断？',
+      a: `<p>TypeScript 采用<b>结构化类型系统</b>：只要对象结构满足要求即可兼容，而不是看是否有显式继承关系（名义类型）。</p>
+<pre><code>interface Point { x: number; y: number; }
+function logPoint(p: Point) { console.log(p.x, p.y); }
+
+const obj = { x: 1, y: 2, z: 3 };
+logPoint(obj); // 合法：变量传入允许多余属性
+
+logPoint({ x: 1, y: 2, z: 3 }); // Error：对象字面量触发多余属性检查</code></pre>
+<ul><li>函数参数兼容：参数少的函数可以赋值给参数多的函数；返回值多的函数可以赋值给返回值少的函数。</li><li><code>strictFunctionTypes</code> 下函数参数类型按逆变检查。</li><li><code>never</code> 是所有类型的子类型；<code>any</code> 既可作为子类型也可作为超类型。</li><li>需要名义类型时可使用私有成员或品牌类型（branded type）来区分结构相同的类型。</li></ul>`
+    },
+    {
+      q: 'TypeScript 在 Vue / React 项目中的最佳实践和注意事项？',
+      a: `<ul><li>避免滥用 any：优先使用 <code>unknown</code> + 类型收窄，或定义接口、泛型。</li><li>公共数据结构先定义类型（types/ 目录），组件 props、接口响应、事件 payload 复用。</li><li>类型只在编译期有效，接口返回数据不能盲信，边界处仍要做运行时校验（如 zod、io-ts）。</li><li>Vue：<code>defineProps&lt;{ id: number }&gt;()</code>、<code>withDefaults</code>、泛型组件 <code>&lt;script setup lang="ts" generic="T"&gt;</code>。</li><li>React：为 props、事件对象、<code>useState&lt;User | null&gt;(null)</code>、<code>useRef&lt;HTMLDivElement&gt;(null)</code> 显式声明泛型。</li><li>老项目渐进迁移：开启 <code>allowJs</code>、<code>checkJs</code>，先消除隐式 any，再逐步补齐类型。</li><li>类型检查与打包分离：开发时 IDE 实时提示，CI 中执行 <code>tsc --noEmit</code> / <code>vue-tsc</code> 门禁。</li></ul>`
+    }
+  ]
+},
+{
+  id: 'vue2', icon: '💚', title: 'Vue 2', desc: '响应式原理、虚拟 DOM、生命周期、组件通信、Vuex 与 Router',
+  questions: [
+    {
+      q: '谈谈 MVVM 理解，以及 Vue 2 的响应式原理。',
+      a: `<h4>MVVM</h4>
+<p>Model（数据层）- View（视图层）- ViewModel（双向绑定桥梁）。Vue 通过数据驱动视图，核心是响应式系统 + 虚拟 DOM。</p>
+<h4>Vue 2 响应式原理</h4>
+<ol><li><b>Observer</b>：递归遍历 data，使用 <code>Object.defineProperty</code> 将每个属性转为 getter/setter。每个属性对应一个 <b>Dep</b> 实例（依赖收集器）。</li><li><b>Watcher</b>：每个组件实例创建一个渲染 Watcher（computed/watch 也会创建 Watcher）。</li><li><b>依赖收集</b>：组件渲染读取属性触发 getter，将当前 Watcher 加入属性的 Dep.subs，同时 Watcher 记录依赖的 Dep。</li><li><b>派发更新</b>：属性被修改触发 setter，调用 Dep.notify()，遍历收集的 Watcher 执行 update()。</li><li><b>异步更新</b>：Watcher 被放入队列，在 nextTick 微任务中批量执行，重新渲染组件。</li></ol>
+<pre><code>// 简化版
+function defineReactive(obj, key, val) {
+  const dep = new Dep();
+  Object.defineProperty(obj, key, {
+    get() {
+      if (Dep.target) dep.depend(); // 收集 watcher
+      return val;
+    },
+    set(newVal) {
+      if (newVal === val) return;
+      val = newVal;
+      dep.notify(); // 通知更新
+    }
+  });
+}</code></pre>`
+    },
+    {
+      q: 'Vue 2 响应式有哪些缺陷？$set 的原理是什么？数组是怎么处理的？',
+      a: `<h4>Object.defineProperty 的局限</h4>
+<ul><li><b>对象新增/删除属性</b>：初始化时已遍历转换，后续新增属性没有 getter/setter，Vue 无法感知。需要使用 <code>Vue.set(obj, key, value)</code> / <code>this.$set</code>。</li><li><b>数组索引修改或 length 修改</b>：<code>arr[0] = x</code>、<code>arr.length = 0</code> 无法触发更新。</li><li><b>需要递归遍历</b>：初始化时性能开销大，深层大对象浪费内存。</li><li><b>Map / Set 支持不完整</b>。</li></ul>
+<h4>Vue 2 的解决方案</h4>
+<ul><li><b>数组</b>：重写数组原型上的 7 个变更方法（<code>push/pop/shift/unshift/splice/sort/reverse</code>），拦截后对新元素执行 observe，并调用 <code>ob.dep.notify()</code> 触发更新。</li><li><b>新增属性</b>：<code>Vue.set</code> 内部对新属性调用 defineReactive，并触发 <code>ob.dep.notify()</code>。</li><li><b>删除属性</b>：<code>Vue.delete</code> 删除属性并通知更新。</li></ul>
+<pre><code>this.$set(this.user, 'age', 18);
+this.$set(this.list, this.list.length, newItem);</code></pre>`
+    },
+    {
+      q: 'v-model 的原理是什么？自定义组件如何实现 v-model？',
+      a: `<h4>本质</h4>
+<p>v-model 是语法糖，等价于 <code>:value</code> + <code>@input</code>（或 :checked + @change 等），实现双向绑定。</p>
+<pre><code>&lt;input v-model="msg"&gt;
+&lt;!-- 等价于 --&gt;
+&lt;input :value="msg" @input="msg = $event.target.value"&gt;
+
+&lt;input type="checkbox" v-model="checked"&gt;
+&lt;!-- 等价于 --&gt;
+&lt;input type="checkbox" :checked="checked" @change="checked = $event.target.checked"&gt;</code></pre>
+<h4>不同表单元素</h4>
+<ul><li>text/textarea：绑定 value，监听 input。</li><li>checkbox：绑定 checked，监听 change，绑定数组时收集选中值。</li><li>radio/select：按选中值匹配。</li><li>修饰符：<code>.lazy</code> 用 change 代替 input；<code>.number</code> 转数字；<code>.trim</code> 去首尾空格。</li></ul>
+<h4>自定义组件</h4>
+<p>组件 v-model 默认使用 <code>value</code> prop 和 <code>input</code> 事件，可通过 model 选项修改：</p>
+<pre><code>export default {
+  model: { prop: 'checked', event: 'change' },
+  props: { checked: Boolean },
+  methods: {
+    toggle() { this.$emit('change', !this.checked); }
+  }
+};</code></pre>`
+    },
+    {
+      q: '虚拟 DOM 是什么？Vue 2 的 diff 算法是怎样的？',
+      a: `<h4>为什么需要虚拟 DOM</h4>
+<ul><li>减少直接操作真实 DOM 的昂贵开销：先在 JS 对象层计算最小差异，再批量更新真实 DOM。</li><li>跨平台渲染能力：虚拟 DOM 只是 JS 对象，可渲染到浏览器、小程序、SSR。</li><li>配合响应式，实现数据驱动视图。</li></ul>
+<h4>diff 策略</h4>
+<ul><li><b>同层比较</b>：只比较同一层级，不跨层比较，时间复杂度 O(n)。</li><li>不同类型标签直接替换整个节点；相同则复用并比较属性、子节点。</li><li><b>updateChildren</b>：使用双指针（旧头、旧尾、新头、新尾）首尾交叉比较：旧头 vs 新头、旧尾 vs 新尾、旧头 vs 新尾、旧尾 vs 新头，命中则移动/复用；都未命中则用旧节点 key 的 map 查找可复用节点。</li><li>比较完成后，多余的新节点创建，多余的旧节点删除。</li></ul>
+<pre><code>// 旧: a b c d    新: b c d e
+// 复用 b c d，删除 a，创建 e</code></pre>
+<h4>与 React diff 的差异</h4>
+<ul><li>Vue 2 是双端交叉比较；React 是从左到右单端遍历 + lastIndex 记录，找到可复用节点后移动。</li><li>Vue 3 在双端 diff 基础上结合最长递增子序列减少节点移动。</li></ul>`
+    },
+    {
+      q: 'Vue 2 的生命周期有哪些？父子组件的生命周期执行顺序？',
+      a: `<h4>生命周期钩子</h4>
+<ol><li><b>beforeCreate</b>：实例初始化，data/methods 尚不可用。</li><li><b>created</b>：data、props、methods 可用，适合发起接口请求（未挂载，不能操作 DOM）。</li><li><b>beforeMount</b>：挂载开始前，render 函数首次调用，虚拟 DOM 已生成。</li><li><b>mounted</b>：挂载完成，真实 DOM 可用，适合操作 DOM、初始化第三方库、订阅事件。</li><li><b>beforeUpdate</b>：数据更新后、虚拟 DOM 重新渲染前。</li><li><b>updated</b>：更新完成，DOM 已同步，避免在此修改状态导致死循环。</li><li><b>beforeDestroy</b>：销毁前，适合清除定时器、事件监听、销毁第三方实例。</li><li><b>destroyed</b>：销毁完成，实例和事件解绑。</li></ol>
+<p>另外：<code>activated/deactivated</code>（keep-alive 缓存激活/失活）、<code>errorCaptured</code>（捕获子孙组件错误）。</p>
+<h4>父子组件生命周期顺序</h4>
+<pre><code>父 beforeCreate → 父 created → 父 beforeMount
+→ 子 beforeCreate → 子 created → 子 beforeMount → 子 mounted
+→ 父 mounted
+
+// 更新时
+父 beforeUpdate → 子 beforeUpdate → 子 updated → 父 updated
+
+// 销毁时
+父 beforeDestroy → 子 beforeDestroy → 子 destroyed → 父 destroyed</code></pre>`
+    },
+    {
+      q: 'Vue 2 组件通信有哪些方式？',
+      a: `<table><tr><th>方式</th><th>方向 / 场景</th><th>说明</th></tr>
+<tr><td>props / $emit</td><td>父子</td><td>最常用；父传子 props，子通过 $emit 通知父</td></tr>
+<tr><td>$refs / $children / $parent</td><td>父子</td><td>访问组件实例；$children 顺序不保证，慎用</td></tr>
+<tr><td>$attrs / $listeners</td><td>父到孙透传</td><td>透传未声明为 props 的属性和事件</td></tr>
+<tr><td>provide / inject</td><td>祖先到后代</td><td>依赖注入，避免逐层传递；传递对象即可响应式</td></tr>
+<tr><td>EventBus（$bus）</td><td>任意组件</td><td>发布订阅，需在销毁时 $off 清理</td></tr>
+<tr><td>Vuex</td><td>任意组件 / 全局状态</td><td>中大型项目共享状态</td></tr>
+<tr><td>.sync 修饰符</td><td>父子同步</td><td>父 <code>:title.sync="t"</code>，子 <code>$emit('update:title', v)</code></td></tr>
+<tr><td>v-model</td><td>父子双向绑定</td><td>value + input 的语法糖</td></tr></table>
+<pre><code>// EventBus
+Vue.prototype.$bus = new Vue();
+// 监听
+this.$bus.$on('event', handler);
+// 触发
+this.$bus.$emit('event', payload);
+// 销毁前清理
+this.$bus.$off('event', handler);</code></pre>`
+    },
+    {
+      q: 'computed、watch、methods 有什么区别？',
+      a: `<table><tr><th>属性</th><th>computed</th><th>watch</th><th>methods</th></tr>
+<tr><td>缓存</td><td>有，依赖不变不重新计算</td><td>无</td><td>无</td></tr>
+<tr><td>触发</td><td>依赖变化时自动更新</td><td>监听的数据变化时执行回调</td><td>调用时执行</td></tr>
+<tr><td>适用</td><td>派生状态、模板复杂表达式</td><td>异步操作 / 副作用</td><td>事件处理、主动调用</td></tr>
+<tr><td>返回值</td><td>必须有 return（getter）</td><td>无需返回</td><td>可任意</td></tr></table>
+<pre><code>computed: {
+  fullName() { return this.first + ' ' + this.last; }
+},
+watch: {
+  keyword: {
+    handler(val) { this.fetchList(val); },
+    immediate: true, // 立即执行一次
+    deep: true       // 深度监听对象
+  }
+}</code></pre>
+<p><b>追问：</b>computed 内部会创建懒计算的 Watcher，只有模板或其他依赖方访问时才计算，结果会被缓存；watch 更适合在数据变化时做异步请求、本地存储等副作用。</p>`
+    },
+    {
+      q: 'v-if 和 v-show 的区别？为什么 v-for 和 v-if 不建议一起用？',
+      a: `<h4>区别</h4>
+<ul><li><code>v-if</code>：条件渲染，不满足时元素不渲染（DOM 不存在），切换会销毁/重建组件，有更高的切换开销。</li><li><code>v-show</code>：通过 <code>display:none</code> 切换，始终保留在 DOM 中，切换开销小，初始化开销较大。</li><li>适用：频繁切换用 v-show，条件很少改变用 v-if。</li></ul>
+<h4>v-for 与 v-if 一起使用</h4>
+<ul><li>Vue 2 中 v-for 优先级高于 v-if，每次循环都会执行判断，浪费性能；应先用 computed 过滤列表再渲染。</li><li>Vue 3 中 v-if 优先级高于 v-for，v-if 无法访问 v-for 作用域变量，会直接报错提示。</li></ul>`
+    },
+    {
+      q: 'key 的作用是什么？为什么不要用 index 作为 key？',
+      a: `<ul><li>key 是虚拟 DOM 节点的唯一标识，diff 算法通过 key 判断新旧节点是否为同一个节点。</li><li><b>作用</b>：提高复用效率，减少不必要的 DOM 创建销毁；列表顺序变化时保持组件状态与 DOM 对应关系。</li><li><b>用 index 作为 key 的后果</b>：在列表头部插入/删除/排序时，节点复用错位，导致状态错乱（如输入框内容）、动画异常、非受控组件状态异常。</li><li>没有 key 时 Vue 默认采用就地复用策略。</li><li>列表 key 应使用唯一且稳定的 id，不要使用随机数（每次渲染都重新创建节点）。</li></ul>`
+    },
+    {
+      q: 'Vue 的异步更新队列和 nextTick 原理是什么？',
+      a: `<h4>为什么需要 nextTick</h4>
+<p>Vue 2 的响应式更新是异步批量执行的：修改数据后，Watcher 不会立刻重新渲染，而是把 Watcher 推入队列，在 nextTick 中统一执行，避免同一轮事件循环中多次修改数据导致重复渲染。</p>
+<h4>nextTick 原理</h4>
+<ul><li>内部维护一个 callbacks 回调队列，把 flushCallbacks 推到微任务中执行（Vue 2.5+ 优先 Promise.then，降级 MutationObserver、setTimeout）。</li><li>使用 <code>pending</code> 标记保证同一轮只调度一次。</li><li>数据修改后 watcher 入队，也是通过 nextTick 触发 flushSchedulerQueue。</li></ul>
+<pre><code>this.msg = 'new';
+this.$nextTick(() =&gt; {
+  console.log(this.$refs.box.textContent); // 已更新为新 DOM
+});
+
+// 或者
+await this.$nextTick();</code></pre>`
+    },
+    {
+      q: 'slot 插槽、keep-alive、自定义指令、mixins 分别怎么用？',
+      a: `<h4>插槽</h4>
+<ul><li>默认插槽：<code>&lt;slot&gt;&lt;/slot&gt;</code>；具名插槽：<code>&lt;slot name="header"&gt;</code> + <code>v-slot:header</code> / <code>#header</code>。</li><li>作用域插槽：子组件通过 <code>&lt;slot :item="item"&gt;</code> 向父级暴露数据，父级用 <code>v-slot="scope"</code> 获取。</li><li>动态插槽名：<code>#[dynamicName]</code>（Vue 2.6+）。</li></ul>
+<h4>keep-alive</h4>
+<ul><li>缓存组件实例，避免反复销毁重建；属性：<code>include</code>、<code>exclude</code>（字符串/正则/数组）、<code>max</code>（最大缓存数，LRU 淘汰）。</li><li>被缓存组件触发 <code>activated / deactivated</code> 钩子。</li><li>常用于列表页 → 详情页 → 返回列表保留位置和状态。</li></ul>
+<h4>自定义指令</h4>
+<pre><code>Vue.directive('focus', {
+  bind(el, binding, vnode) {},
+  inserted(el) { el.focus(); },
+  update(el, binding) {},
+  componentUpdated() {},
+  unbind() {}
+});
+// 使用：&lt;input v-focus&gt;</code></pre>
+<h4>mixins 与插件</h4>
+<ul><li>mixins：复用组件逻辑，<code>mixins:[mixin]</code>；缺点：数据来源不清晰、命名冲突；Vue 3 推荐组合式函数。</li><li>插件：通过 <code>Vue.use(plugin)</code> 安装全局功能（组件、指令、原型方法、全局 mixin）。</li></ul>`
+    },
+    {
+      q: 'Vuex 的核心概念有哪些？为什么 mutation 必须同步？',
+      a: `<h4>核心概念</h4>
+<ul><li><b>state</b>：单一状态树，存全局数据。</li><li><b>getters</b>：类似 computed，对 state 派生计算并缓存。</li><li><b>mutations</b>：唯一修改 state 的方式，必须同步；通过 <code>commit</code> 调用。</li><li><b>actions</b>：处理异步操作/业务逻辑，通过 <code>dispatch</code> 调用，最终提交 mutation；可返回 Promise。</li><li><b>modules</b>：大型项目模块化拆分，开启 <code>namespaced: true</code> 后需带命名空间访问。</li></ul>
+<h4>为什么 mutation 必须同步</h4>
+<p>Vue Devtools 需要记录每次状态变更前后的快照，异步时序不可追踪；把异步逻辑放 actions 中更清晰可控。</p>
+<pre><code>const store = new Vuex.Store({
+  strict: true, // 只能通过 mutation 修改 state，否则报错（开发环境开启）
+  state: { count: 0 },
+  getters: { double: state =&gt; state.count * 2 },
+  mutations: { add(state, n) { state.count += n; } },
+  actions: {
+    asyncAdd({ commit }, n) {
+      return new Promise(resolve =&gt; {
+        setTimeout(() =&gt; { commit('add', n); resolve(); }, 300);
+      });
+    }
+  },
+  modules: { user }
+});</code></pre>
+<p><b>刷新页面状态丢失：</b>可配合 sessionStorage/localStorage 做持久化插件。</p>`
+    },
+    {
+      q: 'Vue Router 有哪几种模式？路由守卫的执行顺序是怎样的？',
+      a: `<h4>三种模式</h4>
+<ul><li><b>hash</b>：URL 带 #，监听 hashchange，兼容性好，不向服务器发请求。</li><li><b>history</b>：基于 HTML5 History API（pushState/replaceState），URL 更美观，但需要服务端配置 fallback 到 index.html，否则刷新 404。</li><li><b>abstract</b>：非浏览器环境（如小程序、服务端）使用。</li></ul>
+<h4>路由守卫</h4>
+<ol><li>全局：<code>beforeEach</code>、<code>beforeResolve</code>、<code>afterEach</code></li><li>路由独享：<code>beforeEnter</code></li><li>组件内：<code>beforeRouteEnter</code>（不能访问 this，通过 next 回调）、<code>beforeRouteUpdate</code>、<code>beforeRouteLeave</code></li></ol>
+<h4>导航解析流程</h4>
+<p>导航触发 → 全局 beforeEach → 离开组件 beforeRouteLeave → 全局 beforeResolve → 复用组件 beforeRouteUpdate → 路由独享 beforeEnter → 解析异步组件 → beforeRouteEnter → afterEach → DOM 更新 → next 回调。</p>
+<p><b>常见问题：</b>重复点击相同路由报错 NavigationDuplicated，可在 push 后加 catch；权限控制可在 beforeEach 中校验 token/角色；动态路由使用 <code>router.addRoutes</code>（Vue Router 3）。</p>`
+    },
+    {
+      q: '动态组件和 keep-alive 怎么配合使用？',
+      a: `<pre><code>&lt;component :is="currentView" /&gt;
+
+&lt;keep-alive :include="['List']" :max="10"&gt;
+  &lt;router-view /&gt;
+&lt;/keep-alive&gt;</code></pre>
+<ul><li>动态组件通过 <code>:is</code> 切换渲染组件，适合 Tab 页、弹窗内容切换。</li><li><code>&lt;component :is="'div'"&gt;</code> 也可渲染普通 HTML 标签。</li><li>keep-alive 缓存动态组件和路由组件，内部维护缓存对象和 keys 数组，Vue2 用 LRU 策略配合 max 淘汰最久未使用组件。</li><li>被缓存组件钩子：<code>activated / deactivated</code>，首次挂载后也会触发 activated。</li><li>获取组件实例：<code>this.$refs.child</code>；动态组件切换可用 <code>@hook:mounted</code> 监听子组件钩子。</li></ul>`
+    },
+    {
+      q: '为什么组件中的 data 必须是函数？v-once、v-pre、v-cloak 有什么用？',
+      a: `<h4>data 必须是函数</h4>
+<p>组件可能被复用（多个实例），如果 data 是对象，所有实例会共享同一个数据对象，互相污染。写成函数后每次创建实例都会调用函数返回全新的数据对象。</p>
+<pre><code>export default {
+  data() {
+    return { count: 0 };
+  }
+};</code></pre>
+<p>根实例不会复用，所以可以直接写对象。</p>
+<h4>三个指令</h4>
+<ul><li><code>v-once</code>：元素/组件只渲染一次，后续数据变化不再更新，用于优化静态内容。</li><li><code>v-pre</code>：跳过编译，原样输出 Mustache 语法，适合展示代码示例。</li><li><code>v-cloak</code>：配合 CSS <code>[v-cloak]{display:none}</code>，在编译完成前隐藏模板，防止闪现未编译的 <code>{{ }}</code>。</li></ul>`
+    },
+    {
+      q: 'Vue 2 项目如何做权限控制（路由鉴权和按钮权限）？',
+      a: `<h4>整体流程</h4>
+<ol><li>登录成功后服务端返回 token 和用户信息/权限列表，前端存 localStorage / Vuex。</li><li>在 <code>router.beforeEach</code> 中拦截：未登录且目标路由需要鉴权，跳转登录页并记录 redirect。</li><li>根据角色权限动态生成可访问路由，使用 <code>router.addRoutes</code> 动态添加，菜单根据路由表渲染。</li><li>按钮级权限：自定义指令 <code>v-permission</code> 校验权限标识，无权限时移除元素或隐藏。</li><li>刷新页面时重新拉取用户信息和权限路由，避免路由丢失。</li></ol>
+<pre><code>router.beforeEach((to, from, next) =&gt; {
+  const token = store.getters.token;
+  if (to.meta.requiresAuth && !token) {
+    next({ path: '/login', query: { redirect: to.fullPath } });
+  } else if (token && to.path === '/login') {
+    next('/');
+  } else {
+    next();
+  }
+});
+
+// 按钮权限指令
+Vue.directive('permission', {
+  inserted(el, binding, vnode) {
+    const perms = store.getters.permissions || [];
+    if (binding.value && !perms.includes(binding.value)) {
+      el.parentNode && el.parentNode.removeChild(el);
+    }
+  }
+});</code></pre>
+<p><b>注意：</b>前端权限控制只是提升体验，真正的数据权限必须由后端接口校验。</p>`
+    },
+    {
+      q: 'Vue 2 项目有哪些常见的性能优化手段？',
+      a: `<ul><li>路由懒加载：<code>() =&gt; import('./views/Home.vue')</code>，按路由拆包，首屏更快。</li><li>长列表虚拟滚动；分页/无限加载；图片懒加载（vue-lazyload）和压缩。</li><li>v-for 必须加稳定 key；避免 v-if 与 v-for 同用。</li><li>使用 keep-alive 缓存高频页面组件。</li><li>watch 的 deep 监听慎用，大对象深度监听成本高；用 computed 替代复杂模板表达式。</li><li>第三方库按需引入（Element UI babel-plugin-component、lodash-es 按需导入）。</li><li>使用 CDN / externals 分离大依赖；开启 gzip / brotli 压缩。</li><li>避免在同一事件循环中频繁修改数据；合理拆分组件减少重渲染范围。</li><li>用 <code>Object.freeze</code> 冻结只读的大数据，避免被响应式化；<code>v-once</code> 优化静态节点。</li></ul>`
+    }
+  ]
+},
+{
+  id: 'vue3', icon: '🟩', title: 'Vue 3', desc: 'Proxy 响应式、Composition API、编译优化、新特性与 Pinia',
+  questions: [
+    {
+      q: 'Vue 3 相比 Vue 2 有哪些变化和优势？',
+      a: `<ul><li><b>响应式系统</b>：Object.defineProperty → Proxy，支持新增/删除属性、数组索引、Map/Set，惰性代理初始化更快。</li><li><b>组合式 API</b>：setup、ref/reactive、computed/watch、生命周期钩子，逻辑按功能组织，便于复用（自定义 Hook）和 TS 类型推导。</li><li><b>编译优化</b>：静态提升、patchFlag、Block Tree、事件缓存、SSR 优化，更新性能更好。</li><li><b>更小的体积</b>：基于 ES Module 的 tree-shaking，核心 API 可按需引入；移除了一些低频 API。</li><li><b>新组件特性</b>：Fragment 多根节点、Teleport、Suspense、自定义渲染器、多个 v-model。</li><li><b>TypeScript 支持</b>：源码用 TS 重写，类型推导更好，支持 defineComponent、script setup 泛型组件。</li><li><b>API 调整</b>：beforeDestroy → beforeUnmount，destroyed → unmounted；$listeners 合并进 $attrs；filters 移除；EventBus 推荐用 mitt 等替代。</li><li><b>全局 API 迁移</b>：<code>createApp</code> 替代 new Vue，<code>app.config.globalProperties</code>。</li></ul>`
+    },
+    {
+      q: 'Vue 3 的响应式原理是什么？Proxy 相比 defineProperty 好在哪？',
+      a: `<h4>核心模块</h4>
+<ul><li><b>reactive</b>：基于 <code>Proxy</code> 创建响应式对象，递归懒代理（访问到嵌套对象时才包装）。</li><li><b>effect</b>：副作用函数，渲染、computed、watch 都基于它。</li><li><b>track</b>：依赖收集。在 Proxy get 中读取属性时，把当前 effect 收集到 <code>target → key → Dep(Set)</code> 的 Map 结构中。</li><li><b>trigger</b>：触发更新。在 set / deleteProperty 等操作时找到对应依赖并执行（通过调度器批处理）。</li></ul>
+<pre><code>// 简化版核心
+const targetMap = new WeakMap();
+let activeEffect = null;
+
+function track(target, key) {
+  if (!activeEffect) return;
+  let depsMap = targetMap.get(target);
+  if (!depsMap) targetMap.set(target, depsMap = new Map());
+  let dep = depsMap.get(key);
+  if (!dep) depsMap.set(key, dep = new Set());
+  dep.add(activeEffect);
+}
+function trigger(target, key) {
+  const depsMap = targetMap.get(target);
+  if (!depsMap) return;
+  const dep = depsMap.get(key);
+  if (dep) [...dep].forEach(effect =&gt; effect.run());
+}
+
+function reactive(target) {
+  return new Proxy(target, {
+    get(target, key, receiver) {
+      track(target, key);
+      const res = Reflect.get(target, key, receiver);
+      return typeof res === 'object' &amp;&amp; res !== null ? reactive(res) : res;
+    },
+    set(target, key, value, receiver) {
+      const oldVal = target[key];
+      const ok = Reflect.set(target, key, value, receiver);
+      if (oldVal !== value) trigger(target, key);
+      return ok;
+    },
+    deleteProperty(target, key) {
+      const hadKey = Object.prototype.hasOwnProperty.call(target, key);
+      const ok = Reflect.deleteProperty(target, key);
+      if (hadKey) trigger(target, key);
+      return ok;
+    }
+  });
+}</code></pre>
+<h4>Proxy 的优势</h4>
+<ul><li>拦截整个对象的任意操作，新增/删除属性、数组下标修改都能感知。</li><li>惰性代理嵌套对象，初始化时无需递归遍历，性能更好。</li><li>支持 Map、Set、WeakMap、WeakSet 等集合类型。</li><li>配合 Reflect 保证默认行为与 receiver 正确传递。</li></ul>`
+    },
+    {
+      q: 'ref 和 reactive 有什么区别？为什么 ref 需要 .value？',
+      a: `<table><tr><th>对比</th><th>ref</th><th>reactive</th></tr>
+<tr><td>支持类型</td><td>任意类型（基本类型、对象、数组）</td><td>只能是对象 / 数组 / Map / Set</td></tr>
+<tr><td>访问方式</td><td>脚本中通过 <code>.value</code>，模板自动解包</td><td>直接访问属性</td></tr>
+<tr><td>响应式实现</td><td>基本类型用 getter/setter 的 RefImpl；对象内部转 reactive</td><td>Proxy 代理整个对象</td></tr>
+<tr><td>重新赋值</td><td>可以整体替换 <code>state.value = newObj</code></td><td>直接替换变量会丢失响应式</td></tr>
+<tr><td>解构</td><td>解构 .value 丢失响应式（用 toRefs 处理对象）</td><td>解构属性丢失响应式</td></tr></table>
+<p><b>为什么 ref 需要 .value：</b>JavaScript 无法监听基本类型变量的读写，只能包装成对象，通过对象属性的 getter/setter 拦截；模板中编译器会自动解包（顶层 ref 自动解包）。</p>
+<pre><code>const count = ref(0);
+count.value++; // 脚本中需要 .value
+// 模板中直接 {{ count }}
+
+const state = reactive({ count: 0, user: { name: 'Tom' } });
+state.count++;
+const { count } = toRefs(state); // 保持响应式的解构</code></pre>`
+    },
+    {
+      q: 'toRef、toRefs、shallowRef、readonly、markRaw 分别有什么用？',
+      a: `<ul><li><code>toRef(obj, key)</code>：为响应式对象的某个属性创建 ref，与源属性双向同步。</li><li><code>toRefs(obj)</code>：把响应式对象的每个属性转为 ref，方便解构后仍保持响应性；对普通对象使用时不具备响应式。</li><li><code>shallowRef / shallowReactive</code>：只有顶层是响应式，深层变化不触发更新，适合大对象或只整体替换的场景，性能更好。</li><li><code>readonly / shallowReadonly</code>：创建只读代理，修改会警告（开发环境），适合暴露给外部或 provide 的数据。</li><li><code>markRaw</code>：标记对象永不转为响应式（如第三方图表实例、大常量）。</li><li><code>triggerRef</code>：配合 shallowRef 手动触发更新。</li><li><code>customRef</code>：自定义 ref 的依赖收集与触发逻辑。</li><li><code>toRaw</code>：获取响应式对象对应的原始对象。</li></ul>
+<pre><code>import { customRef } from 'vue';
+function useDebouncedRef(value, delay = 200) {
+  let timer;
+  return customRef((track, trigger) =&gt; ({
+    get() { track(); return value; },
+    set(newVal) {
+      clearTimeout(timer);
+      timer = setTimeout(() =&gt; { value = newVal; trigger(); }, delay);
+    }
+  }));
+}</code></pre>`
+    },
+    {
+      q: 'Composition API 和 Options API 有什么区别？setup 的执行时机？',
+      a: `<table><tr><th>对比项</th><th>Options API</th><th>Composition API</th></tr>
+<tr><td>组织方式</td><td>按选项类型（data/methods/computed）分块</td><td>按功能/逻辑组织，相关代码放一起</td></tr>
+<tr><td>复用</td><td>mixins、HOC，来源不清晰、易冲突</td><td>组合式函数（useXxx），来源清晰、可组合</td></tr>
+<tr><td>TS 支持</td><td>this 类型推导较弱</td><td>函数式 API，类型推导更好</td></tr>
+<tr><td>适用</td><td>简单组件</td><td>复杂组件、逻辑复用、大型项目</td></tr></table>
+<h4>setup 执行时机</h4>
+<ul><li>在组件创建阶段执行：beforeCreate 之前，组件实例尚未完全初始化（this 不可用）。</li><li>接收 props 和 context（attrs/slots/emit/expose）。</li><li>返回对象暴露给模板，或返回渲染函数。</li><li>setup 中不能直接访问 DOM；DOM 操作放在 onMounted。</li></ul>
+<pre><code>&lt;script setup&gt;
+import { ref, onMounted } from 'vue';
+
+const props = defineProps&lt;{ title: string }&gt;();
+const emit = defineEmits&lt;{ change: [value: string] }&gt;();
+
+const count = ref(0);
+onMounted(() =&gt; { console.log('mounted'); });
+&lt;/script&gt;</code></pre>
+<p><code>script setup</code> 是编译时语法糖：顶层变量/函数自动暴露给模板，组件自动注册，性能更好，代码更简洁。</p>`
+    },
+    {
+      q: 'Vue 3 生命周期有哪些变化？什么是组合式函数（Composable）？',
+      a: `<table><tr><th>Vue 2</th><th>Vue 3</th></tr>
+<tr><td>beforeCreate</td><td>setup</td></tr>
+<tr><td>created</td><td>setup</td></tr>
+<tr><td>beforeMount</td><td>onBeforeMount</td></tr>
+<tr><td>mounted</td><td>onMounted</td></tr>
+<tr><td>beforeUpdate</td><td>onBeforeUpdate</td></tr>
+<tr><td>updated</td><td>onUpdated</td></tr>
+<tr><td>beforeDestroy</td><td>onBeforeUnmount</td></tr>
+<tr><td>destroyed</td><td>onUnmounted</td></tr>
+<tr><td>activated / deactivated</td><td>onActivated / onDeactivated</td></tr>
+<tr><td>errorCaptured</td><td>onErrorCaptured</td></tr></table>
+<pre><code>import { onMounted, onUnmounted } from 'vue';
+export function useEventListener(target, event, handler) {
+  onMounted(() =&gt; target.addEventListener(event, handler));
+  onUnmounted(() =&gt; target.removeEventListener(event, handler));
+}</code></pre>
+<p>组合式函数（Composable）本质上就是把生命周期、响应式状态、方法封装成可复用的 <code>useXxx</code> 函数，替代 mixin，解决来源不清晰和命名冲突问题。</p>`
+    },
+    {
+      q: 'Vue 3 的 diff 和编译优化做了哪些改进？',
+      a: `<h4>编译优化</h4>
+<ul><li><b>静态提升（hoistStatic）</b>：静态节点/属性提升到 render 函数外部，只创建一次。</li><li><b>预字符串化</b>：大量连续静态节点直接生成字符串，减少 VNode 创建。</li><li><b>patchFlag</b>：编译时标记动态节点中哪些属性会变（TEXT、CLASS、PROPS 等），diff 时只比较标记的部分。</li><li><b>Block Tree</b>：把模板按动态节点划分 block，每个 block 只维护动态子节点数组，diff 时跳过静态内容。</li><li><b>事件缓存（cacheHandlers）</b>：缓存内联事件函数，避免每次渲染创建新函数导致子组件更新。</li><li><b>SSR 优化</b>：静态内容直接字符串输出。</li></ul>
+<h4>diff 算法本身</h4>
+<ul><li>类型不同直接替换；相同类型只比较 patchFlag 标记的属性。</li><li>子节点 diff：在双端比较基础上增加<b>最长递增子序列</b>，找出不需要移动的节点，其余节点只做最小移动/插入，减少 DOM 操作。</li><li>v-for 必须使用稳定 key，避免依赖索引复用导致状态错位。</li></ul>`
+    },
+    {
+      q: 'Teleport、Suspense、Fragment（多根节点）分别解决什么问题？',
+      a: `<ul><li><b>Fragment（多根节点）</b>：组件模板可以有多个根节点，不再需要包裹一个 div，减少无意义 DOM 层级（注意 attrs 继承时需显式绑定）。</li><li><b>Teleport</b>：把组件内容渲染到指定 DOM 容器，常用于 Modal、Toast、Dropdown，避免受父级 overflow / 层叠上下文影响。</li><li><b>Suspense</b>：处理异步依赖，等待异步组件 / async setup 加载完成后展示默认内容，加载中展示 fallback，加载失败可通过 onErrorCaptured 处理。</li></ul>
+<pre><code>&lt;Teleport to="body"&gt;
+  &lt;div class="modal" v-if="visible"&gt;...&lt;/div&gt;
+&lt;/Teleport&gt;
+
+&lt;Suspense&gt;
+  &lt;template #default&gt;&lt;AsyncComp /&gt;&lt;/template&gt;
+  &lt;template #fallback&gt;&lt;div&gt;loading...&lt;/div&gt;&lt;/template&gt;
+&lt;/Suspense&gt;</code></pre>`
+    },
+    {
+      q: 'Vue 3 中 v-model 有哪些变化？如何实现多个 v-model？',
+      a: `<p>Vue3 中 v-model 默认 prop 改为 <code>modelValue</code>，事件改为 <code>update:modelValue</code>；支持多个 v-model 和自定义参数。</p>
+<pre><code>&lt;!-- 父组件 --&gt;
+&lt;MyInput v-model="title" /&gt;
+&lt;MyForm v-model:name="form.name" v-model:age="form.age" /&gt;
+
+&lt;!-- 子组件 --&gt;
+&lt;script setup&gt;
+const props = defineProps&lt;{ modelValue: string }&gt;();
+const emit = defineEmits&lt;{ 'update:modelValue': [value: string] }&gt;();
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;input :value="modelValue" @input="emit('update:modelValue', $event.target.value)"&gt;
+&lt;/template&gt;</code></pre>
+<ul><li><code>modelValue</code> 等价于 V2 的 <code>value</code> + <code>input</code>。</li><li><code>.sync</code> 修饰符被整合进 v-model 语法。</li><li>支持自定义修饰符：可通过 <code>modelModifiers</code> prop 或 <code>defineModel</code>（3.4+）处理。</li></ul>`
+    },
+    {
+      q: 'Vue 3 组件通信有哪些方式？defineExpose 有什么用？',
+      a: `<ul><li><b>父传子</b>：<code>defineProps</code> / props；模板中直接使用。</li><li><b>子传父</b>：<code>defineEmits</code> / <code>$emit</code>。</li><li><b>父访问子</b>：模板 <code>ref</code> 引用；<code>script setup</code> 组件默认关闭，需通过 <code>defineExpose</code> 暴露方法/数据。</li><li><b>透传</b>：<code>$attrs</code> 在 Vue3 中包含了 class/style 以及事件监听（<code>$listeners</code> 被移除并合并进 $attrs）；使用 <code>inheritAttrs: false</code> + <code>v-bind="$attrs"</code>。</li><li><b>跨层级</b>：<code>provide / inject</code>（传递 ref/reactive 可保持响应式）；key 建议使用 Symbol 避免冲突。</li><li><b>任意组件</b>：Pinia 全局状态；或 mitt 事件总线。</li></ul>
+<pre><code>// 父组件
+const childRef = ref();
+childRef.value.open();
+
+// 子组件
+defineExpose({ open });</code></pre>`
+    },
+    {
+      q: 'computed、watch、watchEffect 有什么区别？使用注意点？',
+      a: `<table><tr><th>API</th><th>特点</th><th>使用场景</th></tr>
+<tr><td>computed</td><td>缓存依赖计算结果，返回 ref（可传 get/set 实现可写）</td><td>派生状态</td></tr>
+<tr><td>watch</td><td>显式指定监听源（ref/reactive/getter/数组），可拿到新值旧值，支持 immediate/deep/flush</td><td>需要知道变化前后并执行异步副作用的场景</td></tr>
+<tr><td>watchEffect</td><td>自动收集函数内使用的响应式依赖，立即执行一次，无旧值</td><td>依赖不明确、自动追踪副作用的场景</td></tr></table>
+<pre><code>const double = computed(() =&gt; count.value * 2);
+
+watch(count, (val, oldVal) =&gt; {
+  console.log(val, oldVal);
+}, { immediate: true, deep: true });
+
+watchEffect(() =&gt; {
+  console.log(count.value); // 自动依赖收集
+});
+
+// 停止监听
+const stop = watch(count, cb);
+stop();</code></pre>
+<ul><li>watch 监听 reactive 对象默认是深度监听；监听某个属性应使用 getter：<code>watch(() =&gt; state.count, cb)</code>。</li><li>回调中清理副作用可使用 onCleanup 参数（onWatcherCleanup）。</li><li>computed 依赖不变不会重新计算，适合替代模板中的复杂计算。</li></ul>`
+    },
+    {
+      q: 'Vue 3 自定义指令有哪些变化？',
+      a: `<table><tr><th>Vue 2</th><th>Vue 3</th></tr>
+<tr><td>bind</td><td>beforeMount</td></tr>
+<tr><td>inserted</td><td>mounted</td></tr>
+<tr><td>update</td><td>beforeUpdate</td></tr>
+<tr><td>componentUpdated</td><td>updated</td></tr>
+<tr><td>unbind</td><td>unmounted</td></tr></table>
+<pre><code>const vFocus = {
+  mounted(el, binding) { el.focus(); }
+};
+
+// 全局注册
+app.directive('focus', vFocus);</code></pre>
+<p>指令第二个参数 binding 包含 value、oldValue、arg、modifiers、instance 等属性；自定义指令也可以暴露方法给模板 ref 调用。</p>`
+    },
+    {
+      q: 'Pinia 和 Vuex 有什么区别？为什么 Vue3 推荐 Pinia？',
+      a: `<table><tr><th>对比</th><th>Vuex 4</th><th>Pinia</th></tr>
+<tr><td>API 风格</td><td>mutations / actions 分离，模板代码多</td><td>去掉 mutations，state/getters/actions 更简洁</td></tr>
+<tr><td>TypeScript</td><td>类型推导繁琐</td><td>对 TS 友好，自动类型推导</td></tr>
+<tr><td>模块化</td><td>modules + namespaced</td><td>每个 store 独立文件，天然模块化</td></tr>
+<tr><td>组合式</td><td>不支持</td><td>支持 setup store 写法</td></tr>
+<tr><td>体积 / 维护</td><td>Vue3 中维护模式</td><td>Vue 官方推荐的新方案，更轻量</td></tr></table>
+<pre><code>// Setup Store
+export const useUserStore = defineStore('user', () =&gt; {
+  const token = ref('');
+  const isLogin = computed(() =&gt; !!token.value);
+  async function login(form) {
+    const res = await api.login(form);
+    token.value = res.token;
+  }
+  return { token, isLogin, login };
+});</code></pre>
+<p>Pinia 支持直接解构（需配合 <code>storeToRefs</code>）、支持 SSR、支持 devtools、支持插件扩展；store 之间可以互相调用。</p>`
+    },
+    {
+      q: 'script setup 有哪些编译宏？defineModel、defineOptions、泛型组件怎么用？',
+      a: `<ul><li><code>defineProps</code>：声明 props，支持运行时和泛型类型声明。</li><li><code>defineEmits</code>：声明事件。</li><li><code>defineExpose</code>：暴露实例成员给父组件 ref。</li><li><code>defineOptions</code>（3.3+）：声明 name、inheritAttrs 等组件选项。</li><li><code>defineSlots</code>（3.3+）：声明插槽类型。</li><li><code>defineModel</code>（3.4+）：简化自定义 v-model，返回 model ref。</li><li>顶层 await：组件会成为异步依赖，需配合 Suspense 使用。</li></ul>
+<pre><code>&lt;script setup lang="ts" generic="T"&gt;
+import { ref } from 'vue';
+const model = defineModel&lt;string&gt;({ default: '' });
+const props = withDefaults(defineProps&lt;{ list: T[]; size?: 'sm' | 'lg' }&gt;(), {
+  size: 'sm'
+});
+defineOptions({ name: 'MyList' });
+&lt;/script&gt;</code></pre>
+<p>注意：这些宏只能在 script setup 中使用，无需 import，由编译器处理。</p>`
+    },
+    {
+      q: 'Vue 3 的异步更新机制和 nextTick 原理是什么？',
+      a: `<p>Vue 3 响应式更新同样是异步批量的：数据变化后触发 effect 调度，组件渲染任务被推入微任务队列（<code>queueJob</code>），同一 tick 内多次修改只会更新一次。</p>
+<pre><code>import { nextTick, ref } from 'vue';
+const count = ref(0);
+count.value++;
+await nextTick();
+console.log(document.querySelector('.num').textContent);</code></pre>
+<ul><li>组件更新任务按组件 id 排序，保证父组件先于子组件更新。</li><li>同类任务去重，避免重复渲染。</li><li><code>nextTick</code> 返回一个微任务 Promise（内部基于 Promise.resolve().then），可等待 DOM 更新完成。</li><li>Vue 3 中还可以使用 <code>flush: 'post'</code> 选项在 DOM 更新后执行 watch 回调。</li></ul>`
+    },
+    {
+      q: 'Vue 3 中哪些情况会丢失响应式？如何规避？',
+      a: `<ul><li><b>解构 reactive 对象属性</b>：<code>const { count } = reactive({ count: 0 })</code> 拿到的是普通值，用 <code>toRefs</code> 解构。</li><li><b>直接替换 reactive 变量</b>：<code>let state = reactive({...}); state = reactive({...})</code> 原依赖指向旧对象，应修改属性或改用 ref。</li><li><b>整体赋值丢失</b>：reactive 对象作为参数传递后重新赋值不再响应；ref 可以整体替换 <code>.value</code>。</li><li><b>ref 忘记 .value</b>：脚本中读写 ref 必须 .value；模板自动解包。</li><li><b>数组/Map 中的 ref</b>：在模板/响应式对象中不一定自动解包，注意使用方式。</li><li><b>被第三方库或深拷贝处理</b>：对象脱离代理后不响应；用 <code>toRaw</code> 取原始对象，避免将响应式对象直接交给会克隆的库。</li></ul>
+<pre><code>const state = reactive({ count: 0 });
+const { count } = toRefs(state); // 保持响应式
+count.value++;
+
+// 或使用 ref 支持整体替换
+const user = ref(null);
+user.value = { name: 'new' };</code></pre>`
+    },
+    {
+      q: 'Vue 3 中 ref 自动解包的规则和常见坑有哪些？',
+      a: `<ul><li><b>模板中顶层 ref 自动解包</b>：<code>{{ count }}</code> 直接显示值，不需要 .value。</li><li><b>reactive 对象中的 ref 自动解包</b>：<code>reactive({ count: ref(0) }).count</code> 直接是值（响应式仍保留），可像普通属性访问。</li><li><b>数组、Map 中的 ref 不会自动解包</b>：<code>refs[0].value</code> 或 <code>map.get('a').value</code> 才能拿到值。</li><li><b>模板中作为函数参数/复杂表达式</b>：顶层 ref 解包后可正常参与运算；若通过 props 传入，子组件 setup 中 props.xxx 是解包后的值。</li><li><b>模板 ref</b>：<code>const el = ref(null)</code> 搭配 <code>&lt;div ref="el"&gt;</code>，组件挂载后才有值。</li><li><b>toRefs 解构后仍要 .value</b>：解构得到的是 ref。</li></ul>
+<pre><code>const count = ref(0);
+const obj = reactive({ count });
+console.log(obj.count); // 0，自动解包
+const list = reactive([ref(0)]);
+console.log(list[0].value); // 数组中需要 .value</code></pre>`
+    },
+    {
+      q: '什么是 defineAsyncComponent？Vue 3 性能优化有哪些手段？',
+      a: `<pre><code>import { defineAsyncComponent } from 'vue';
+
+const AsyncModal = defineAsyncComponent({
+  loader: () =&gt; import('./Modal.vue'),
+  delay: 200,
+  timeout: 3000,
+  loadingComponent: Loading,
+  errorComponent: ErrorComp
+});</code></pre>
+<ul><li>路由懒加载与 <code>defineAsyncComponent</code> 拆分代码，按需加载，减小首屏体积。</li><li><code>shallowRef / shallowReactive</code> 处理大对象和只读数据；<code>markRaw</code> 跳过响应式转换。</li><li><code>v-once</code>、<code>v-memo</code>（3.2+）缓存静态内容或列表项，减少更新范围。</li><li>长列表使用虚拟滚动；<code>KeepAlive</code> 缓存页面并配置 max。</li><li>合理拆分组件、使用 computed 缓存，避免模板中写复杂表达式或每次创建新对象。</li><li>打包层面：路由级 code split、依赖分析、CDN/外链、gzip、图片优化。</li><li>使用 <code>shallowRef</code> 控制大列表数据，避免整体深度代理影响性能。</li></ul>`
+    },
+    {
+      q: '从 Vue 2 迁移到 Vue 3 需要注意哪些破坏性变更？',
+      a: `<ul><li><b>全局 API</b>：<code>new Vue()</code> → <code>createApp()</code>；<code>Vue.use</code> → <code>app.use</code>；原型属性 → <code>app.config.globalProperties</code>。</li><li><b>生命周期</b>：beforeDestroy/destroyed → beforeUnmount/unmounted。</li><li><b>v-model</b>：value/input → modelValue/update:modelValue；<code>.sync</code> 移除改用 v-model 参数。</li><li><b>v-if / v-for 优先级反转</b>：Vue3 中 v-if 优先，范围变量不可访问。</li><li><b>$listeners 移除</b>：合并进 $attrs；<code>inheritAttrs</code> 默认行为不变。</li><li><b>filters 移除</b>：改用 computed 或方法。</li><li><b>EventBus 移除</b>：推荐 mitt、tiny-emitter 或 Pinia。</li><li><b>Router / 状态管理</b>：Vue Router 4（createRouter）、Vuex 4 或迁移到 Pinia；UI 库 Element UI → Element Plus。</li><li><b>根节点</b>：允许 Fragment，但透传 attrs 时需注意；transition 下多根节点可能需要包裹。</li></ul>
+<p><b>迁移建议：</b>使用 <code>@vue/compat</code> 兼容构建逐步迁移，或借助 Vue 官方迁移工具 <code>gogocode</code>/<code>vue-codemod</code> 辅助改造。</p>`
+    }
+  ]
+},
+{
+  id: 'uniapp', icon: '📱', title: 'uni-app', desc: '跨端生命周期、条件编译、路由、请求封装、登录与性能优化',
+  questions: [
+    {
+      q: 'uni-app 是什么？和 Taro、原生小程序相比有什么区别？',
+      a: `<p>uni-app 是 DCloud 推出的跨平台开发框架，基于 Vue 语法，一套代码可编译到 iOS/Android App、H5、微信/支付宝等各家小程序、快应用等。</p>
+<h4>核心特点</h4>
+<ul><li>基于 Vue2/Vue3 语法，使用 <code>.vue</code> 单文件组件，支持 Vuex/Pinia。</li><li>运行时 + 编译器架构：不同平台有对应 runtime，编译时按平台输出。</li><li>丰富的原生能力封装：uni.xxx API 统一调用（request、storage、定位、支付等）。</li><li>生态：HBuilderX、uni_modules、原生插件市场、uniCloud。</li></ul>
+<table><tr><th>对比</th><th>uni-app</th><th>Taro</th><th>原生小程序</th></tr>
+<tr><td>技术栈</td><td>Vue</td><td>React / Vue</td><td>WXML + WXSS + JS/TS</td></tr>
+<tr><td>跨端能力</td><td>App / H5 / 多端小程序</td><td>多端小程序 + H5 + RN</td><td>仅各自小程序平台</td></tr>
+<tr><td>开发体验</td><td>Vue 语法 + API 统一封装</td><td>React 生态友好</td><td>官方原生能力最全</td></tr>
+<tr><td>适用</td><td>多端快速交付、Vue 团队</td><td>React 团队做多端</td><td>只做单一小程序、追求性能</td></tr></table>`
+    },
+    {
+      q: 'uni-app 有哪些生命周期？页面、组件、应用生命周期分别怎么用？',
+      a: `<h4>应用生命周期（App.vue）</h4>
+<ul><li><code>onLaunch</code>：应用初始化完成（全局只触发一次），适合初始化登录态、全局配置。</li><li><code>onShow</code>：应用启动或从后台进入前台。</li><li><code>onHide</code>：应用进入后台。</li><li><code>onError</code>：脚本错误监听。</li></ul>
+<h4>页面生命周期</h4>
+<ul><li><code>onLoad(options)</code>：页面加载，接收路由参数，只触发一次。</li><li><code>onShow</code>：页面显示（每次显示都触发）。</li><li><code>onReady</code>：页面首次渲染完成。</li><li><code>onHide</code>：页面隐藏；<code>onUnload</code>：页面卸载。</li><li><code>onPullDownRefresh</code>：下拉刷新（需开启 enablePullDownRefresh）。</li><li><code>onReachBottom</code>：滚动到底部；<code>onPageScroll</code>：页面滚动（注意节流）。</li><li><code>onShareAppMessage</code>：分享；<code>onTabItemTap</code>：点击 tabBar。</li></ul>
+<h4>组件生命周期</h4>
+<p>与 Vue 一致（Vue2 选项式 / Vue3 组合式 API）；页面组件同时支持页面生命周期和 Vue 生命周期。</p>`
+    },
+    {
+      q: 'uni-app 条件编译怎么用？有哪些常用平台标识？',
+      a: `<p>通过注释标记，编译到不同平台时保留或剔除对应代码。</p>
+<pre><code>// #ifdef MP-WEIXIN
+wx.xxx();
+// #endif
+
+// #ifndef H5
+uni.showToast({ title: '非 H5 提示' });
+// #endif
+
+&lt;!-- 模板 --&gt;
+&lt;!-- #ifdef MP-WEIXIN --&gt;
+&lt;view&gt;只在微信小程序显示&lt;/view&gt;
+&lt;!-- #endif --&gt;
+
+/* 样式 */
+/* #ifdef H5 */
+.box { display: flex; }
+/* #endif */</code></pre>
+<h4>常用平台标识</h4>
+<p><code>H5</code>、<code>APP-PLUS</code>、<code>APP-VUE</code>、<code>MP-WEIXIN</code>、<code>MP-ALIPAY</code>、<code>MP-BAIDU</code>、<code>MP-TOUTIAO</code>、<code>MP</code>（所有小程序）、<code>VUE3</code> 等；支持 <code>#ifdef H5 || MP-WEIXIN</code> 组合。</p>
+<ul><li>条件编译只存在于注释中，运行时不生效，注意写法格式。</li><li>运行时也可通过 <code>process.env.UNI_PLATFORM</code> 或 <code>uni.getSystemInfoSync().uniPlatform</code> 判断平台。</li></ul>`
+    },
+    {
+      q: 'uni-app 的尺寸单位 rpx 是什么？样式编写有哪些限制？',
+      a: `<h4>rpx 单位</h4>
+<ul><li><code>rpx</code> 是响应式像素，以屏幕宽度 750rpx 为基准自适应缩放；设计稿宽度 750px 时可直接 1:1 写 rpx。</li><li>换算：屏幕宽度（px）/ 750 = 1rpx 对应 px；375 宽度下 1rpx = 0.5px。</li><li><code>upx</code> 是旧单位，等同于 rpx，推荐使用 rpx。</li></ul>
+<h4>样式注意点</h4>
+<ul><li>支持 scoped 和 less/scss 预处理器；小程序端 CSS 选择器受限：不支持 <code>*</code> 通配符，部分复杂选择器不可用。</li><li>组件样式隔离，需要样式穿透时使用 <code>::v-deep</code>（Vue3）或 <code>/deep/</code>。</li><li>H5 可使用 vw/vh；App 端 nvue 只支持 flex 布局和有限 CSS，需单独适配。</li><li>字体图标、背景图在不同端路径可能不同，可使用 base64 或统一放在 static/uni_modules 资源目录。</li></ul>`
+    },
+    {
+      q: 'uni-app 组件规范和 easycom 是什么？如何封装/使用自定义组件？',
+      a: `<h4>基础组件</h4>
+<p>uni-app 封装了跨端基础组件：<code>view</code>、<code>text</code>、<code>image</code>、<code>scroll-view</code>、<code>swiper</code>、<code>input</code>、<code>button</code>、<code>navigator</code>、<code>picker</code> 等，映射到各平台原生组件；小程序端不能直接使用 div、span 等 HTML 标签。</p>
+<h4>事件与模板</h4>
+<ul><li>使用 <code>@click</code>、<code>@input</code> 等 Vue 事件；小程序事件对象的值通常在 <code>$event.detail.value</code>。</li><li>条件渲染 v-if/v-show、列表渲染 v-for 与 Vue 一致，注意加 key。</li><li>v-model 可用于表单组件。</li></ul>
+<h4>easycom</h4>
+<p>约定优于配置：<code>components/组件名/组件名.vue</code> 或 <code>uni_modules</code> 中的组件可自动引入，无需手动 import 注册；可在 pages.json 的 easycom 中自定义匹配规则。</p>
+<pre><code>// pages.json
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^u-(.*)": "@/components/u-$1/u-$1.vue"
+    }
+  }
+}</code></pre>`
+    },
+    {
+      q: 'uni-app 路由怎么配置？常用路由 API 有什么区别？页面栈有什么限制？',
+      a: `<p>页面路由在 <code>pages.json</code> 中配置，第一项为首页；globalStyle、tabBar、subPackages、condition 也在其中配置。</p>
+<table><tr><th>API</th><th>行为</th><th>是否保留当前页</th></tr>
+<tr><td>uni.navigateTo</td><td>保留当前页，打开新页面，参数拼在 url</td><td>保留</td></tr>
+<tr><td>uni.redirectTo</td><td>关闭当前页并跳转</td><td>不保留</td></tr>
+<tr><td>uni.navigateBack</td><td>返回上一页或多级页面</td><td>-</td></tr>
+<tr><td>uni.switchTab</td><td>跳转到 tabBar 页面，关闭所有非 tabBar 页面</td><td>不保留</td></tr>
+<tr><td>uni.reLaunch</td><td>关闭所有页面并打开指定页面</td><td>不保留</td></tr></table>
+<pre><code>uni.navigateTo({
+  url: '/pages/detail/detail?id=1&amp;name=test'
+});
+// 接收参数
+onLoad(options) { console.log(options.id); }</code></pre>
+<ul><li>页面栈最多 10 层，超过后 navigateTo 失败，需要合理使用 redirectTo。</li><li>tabBar 页面必须用 switchTab 跳转，且不能携带 URL 参数，可通过全局状态或 storage 传递。</li><li>H5 端基于 Vue Router 实现，history 模式需要服务端 fallback 配置。</li></ul>`
+    },
+    {
+      q: 'uni-app 页面之间如何通信和传参？',
+      a: `<ul><li><b>URL 参数</b>：最常用，onLoad(options) 接收；参数值需要 encodeURIComponent，长度有限。</li><li><b>eventChannel</b>：navigateTo 打开页面时通过 events 通信，适合跨页面双向传数据、结果回传。</li><li><b>getCurrentPages()</b>：获取页面栈数组，拿到页面实例直接访问或修改数据、调用方法（页面销毁后引用失效）。</li><li><b>全局状态</b>：Pinia/Vuex 或 <code>uni.$emit/$on/$off</code> 全局事件总线，适合跨页面共享与通知。</li><li><b>本地存储</b>：uni.setStorageSync 持久化传递，不适合高频通信。</li><li><b>onShow 刷新</b>：从详情返回列表刷新数据的常用技巧。</li></ul>
+<pre><code>uni.navigateTo({
+  url: '/pages/select/select',
+  events: {
+    acceptData: data =&gt; { this.selected = data; }
+  }
+});
+// 子页面：this.getOpenerEventChannel().emit('acceptData', payload)</code></pre>`
+    },
+    {
+      q: 'uni-app 中如何封装网络请求？如何处理 token 和错误？',
+      a: `<pre><code>const BASE_URL = 'https://api.example.com';
+
+function request(options) {
+  return new Promise((resolve, reject) =&gt; {
+    const token = uni.getStorageSync('token');
+    uni.request({
+      url: BASE_URL + options.url,
+      method: options.method || 'GET',
+      data: options.data || {},
+      header: {
+        'Content-Type': 'application/json',
+        Authorization: token ? 'Bearer ' + token : '',
+        ...options.header
+      },
+      timeout: 10000,
+      success: res =&gt; {
+        if (res.statusCode &gt;= 200 &amp;&amp; res.statusCode &lt; 300) {
+          const body = res.data;
+          if (body.code === 0) resolve(body.data);
+          else {
+            uni.showToast({ title: body.message || '请求失败', icon: 'none' });
+            reject(body);
+          }
+        } else {
+          if (res.statusCode === 401) { /* 登录失效处理 */ }
+          reject(res);
+        }
+      },
+      fail: err =&gt; reject(err)
+    });
+  });
+}</code></pre>
+<ul><li>统一封装 baseURL、token、超时、错误提示、loading、请求取消（requestTask.abort）。</li><li>上传使用 <code>uni.uploadFile</code>；下载使用 <code>uni.downloadFile</code>。</li><li>注意不同平台 header 限制（如小程序不允许自定义 Referer）。</li><li>接口模块化：api 目录按业务拆分，统一导出方法，视图层不直接写 URL。</li></ul>`
+    },
+    {
+      q: 'uni-app 跨端开发常见差异有哪些？如何处理兼容问题？',
+      a: `<ul><li><b>DOM / BOM 差异</b>：小程序没有 window/document，不能直接操作 DOM 或使用 jQuery；H5 可以。节点测量使用 <code>uni.createSelectorQuery()</code>、<code>createIntersectionObserver</code>。</li><li><b>样式差异</b>：小程序 WXSS 选择器受限、App nvue 仅支持 flex；使用条件编译和平台适配层。</li><li><b>组件差异</b>：input、swiper、fixed 定位等属性在各端表现不同；复杂功能优先使用官方 uni_modules 组件。</li><li><b>API 差异</b>：部分 API 仅特定平台支持，使用前查文档并做兼容判断。</li><li><b>路由差异</b>：H5 有地址栏刷新，需 nginx history fallback；小程序页面栈限制。</li><li><b>存储差异</b>：H5 的 localStorage 在小程序不可用，统一使用 <code>uni.setStorageSync</code>。</li></ul>
+<h4>兼容策略</h4>
+<ul><li>业务逻辑与视图分层，平台相关调用集中封装；</li><li>条件编译 + <code>uni.getSystemInfoSync().uniPlatform</code> 运行时判断；</li><li>使用统一的请求、存储、路由工具函数，避免分散写平台 API；</li><li>真机测试覆盖目标平台。</li></ul>`
+    },
+    {
+      q: '微信小程序登录流程是怎样的？uni-app 如何实现登录鉴权？',
+      a: `<h4>微信小程序登录流程</h4>
+<ol><li>前端调用 <code>uni.login({ provider: 'weixin' })</code> 获取临时登录凭证 <code>code</code>。</li><li>前端把 code 发给自家后端。</li><li>后端用 appid + secret + code 调用微信 <code>code2Session</code> 接口，换取 <code>openid</code>、<code>unionid</code>、<code>session_key</code>。</li><li>后端根据 openid 查找或创建用户，签发自己的登录态 token 返回前端。</li><li>前端存储 token，后续请求携带 token。</li><li>获取手机号：使用 <code>button open-type="getPhoneNumber"</code> 拿到 code 交后端换取；头像昵称使用 <code>chooseAvatar</code>、<code>type="nickname"</code> 的填写方式。</li></ol>
+<h4>注意事项</h4>
+<ul><li>session_key 和 secret 只能保存在后端，不能下发前端。</li><li>token 过期处理：请求拦截 401 跳转登录或静默重新登录。</li><li>H5 端走公众号 OAuth2 网页授权，App 端走微信开放平台 SDK。</li></ul>`
+    },
+    {
+      q: 'uni-app 如何实现路由拦截和鉴权？',
+      a: `<p>uni-app 的 pages.json 没有全局路由守卫，常见方案：</p>
+<ul><li>封装统一跳转函数（如 <code>navTo</code>），跳转前校验 token 和页面权限；</li><li>在页面 <code>onLoad</code> / <code>onShow</code> 中做鉴权，不通过则 redirectTo 登录页并携带 redirect 参数；</li><li>使用社区插件如 <code>uni-simple-router</code> 模拟 Vue Router 守卫；</li><li>接口层统一拦截 401/无权限错误，清理登录态并跳转登录；</li><li>tabBar 页面比较特殊，可在页面 onShow 或 App 的 onShow 统一校验。</li></ul>
+<pre><code>const whiteList = ['/pages/login/login'];
+function navGuard(url) {
+  const token = uni.getStorageSync('token');
+  const path = url.split('?')[0];
+  if (!token &amp;&amp; !whiteList.includes(path)) {
+    uni.navigateTo({ url: '/pages/login/login?redirect=' + encodeURIComponent(url) });
+    return false;
+  }
+  return true;
+}</code></pre>
+<p><b>提醒：</b>前端鉴权只提升体验，接口权限必须由后端校验。</p>`
+    },
+    {
+      q: 'uni-app 如何分包？有哪些性能优化手段？',
+      a: `<h4>分包</h4>
+<ul><li>在 pages.json 配置 <code>subPackages</code>，主包只放 tabBar 页面和公共资源。</li><li>微信小程序主包限制 2MB，总包限制 20MB（不同平台略有差异），按业务模块拆分包。</li><li>配置 <code>preloadRule</code> 预下载分包，提升进入分包页面速度。</li><li>静态资源放 CDN，图片压缩或使用网络地址。</li></ul>
+<h4>性能优化</h4>
+<ul><li><b>控制 setData 数据量</b>：小程序逻辑层与视图层通信开销大，避免一次传大对象，列表分页加载。</li><li>长列表使用虚拟列表或 scroll-view 分页渲染。</li><li>onPageScroll 事件做节流，减少通信频率。</li><li>图片懒加载 <code>lazy-load</code>、合理尺寸、使用 webp；首屏可用骨架屏。</li><li>v-if 与 v-show 合理选择；避免组件深层嵌套。</li><li>合并首屏请求、使用缓存；cleanup 定时器和事件监听。</li></ul>`
+    },
+    {
+      q: 'uni-app 如何配置 tabBar 和自定义导航栏？',
+      a: `<h4>tabBar</h4>
+<ul><li>在 pages.json 的 <code>tabBar</code> 中配置 list（2-5 个页面）、color、selectedColor、background、iconPath、selectedIconPath。</li><li>tabBar 页面必须用 <code>uni.switchTab</code> 打开，不能使用 navigateTo。</li><li>动态修改：<code>uni.setTabBarItem</code>、<code>uni.setTabBarBadge</code>、<code>uni.showTabBar</code> 等 API。</li><li>自定义 tabBar：小程序端可配置 <code>custom: true</code>，H5 可用普通组件模拟；需注意兼容与页面切换体验。</li></ul>
+<h4>导航栏</h4>
+<ul><li>页面在 pages.json 的 style 中配置 navigationBarTitleText、navigationBarBackgroundColor、navigationStyle: custom（自定义导航栏需自行处理状态栏高度）。</li><li>动态修改标题：<code>uni.setNavigationBarTitle</code>；自定义按钮可监听 <code>onNavigationBarButtonTap</code>（部分平台支持）。</li><li>获取状态栏/胶囊位置：<code>uni.getSystemInfoSync()</code>、<code>uni.getMenuButtonBoundingClientRect()</code>（微信小程序）。</li></ul>`
+    },
+    {
+      q: 'uni-app 中状态管理怎么选？uni_modules 是什么？',
+      a: `<h4>状态管理</h4>
+<ul><li>Vue2 项目常用 Vuex，Vue3 项目推荐 Pinia；适合用户信息、权限、token、跨页面共享数据。</li><li>简单跨页面通信可用 <code>uni.$emit/$on/$off</code>，注意事件名冲突与页面卸载时清理。</li><li>状态持久化可手动使用 uni.setStorageSync 或使用持久化插件。</li></ul>
+<h4>uni_modules</h4>
+<ul><li>uni_modules 是 uni-app 的插件规范，模块目录可包含 components、js_sdk、nativeplugins 等，支持 easycom 自动引入。</li><li>可在 DCloud 插件市场安装组件、SDK、原生插件；APP 端原生插件需要打包时打入，调试需自定义基座或云打包。</li><li>升级依赖时注意版本兼容（Vue2/Vue3、APP-PLUS、小程序基础库）。</li></ul>`
+    },
+    {
+      q: 'uni-app 的 nvue 页面和 vue 页面有什么区别？App 如何打包和集成原生插件？',
+      a: `<ul><li><b>nvue</b>：基于 Weex 的原生渲染页面，性能更好、适合复杂动画/长列表，但只支持 flex 布局、CSS 能力有限、不能使用大量 Vue 指令和 H5 DOM。</li><li><b>vue 页面</b>：App 端默认使用 WebView 渲染，开发体验好、兼容性好，首次打开比 nvue 慢。</li><li>两者可混用：pages.json 中通过 <code>"app-plus": { "renderer": "native" }</code> 区分；nvue 嵌套 vue 组件存在限制。</li><li><b>打包</b>：HBuilderX 云打包或本地离线打包（Android Studio / Xcode + 证书）；在 manifest.json 配置权限、隐私协议、模块。</li><li><b>原生插件</b>：通过 <code>uni.requireNativePlugin</code> 调用自定义原生插件，调试需要自定义基座；打包时云端或离线集成。</li><li><b>uni-app x</b>：新一代基于 UTS/UVUE 的方案，可编译为 Kotlin/Swift/ArkTS，性能接近原生，但生态与语法有差异，可作为了解项。</li></ul>`
+    }
+  ]
+},
+{
+  id: 'react', icon: '⚛️', title: 'React', desc: 'JSX、Fiber、Hooks、状态管理、路由、性能优化与 React 18',
+  questions: [
+    {
+      q: 'React 的核心思想和特点是什么？JSX 的本质是什么？',
+      a: `<h4>核心特点</h4>
+<ul><li><b>组件化</b>：一切皆组件，函数式 UI 开发。</li><li><b>声明式</b>：描述 UI 与状态的关系，不直接操作 DOM。</li><li><b>单向数据流</b>：props 自顶向下传递，状态变更通过 setState/事件。</li><li><b>虚拟 DOM + 协调</b>：减少直接 DOM 操作，支持跨平台（react-dom / React Native）。</li><li><b>Hooks</b>：让函数组件拥有状态和副作用，逻辑复用更灵活。</li></ul>
+<h4>JSX 本质</h4>
+<pre><code>const el = &lt;h1 className="title"&gt;Hello {name}&lt;/h1&gt;;
+// Babel / SWC 编译后
+const el = React.createElement('h1', { className: 'title' }, 'Hello ', name);</code></pre>
+<ul><li>JSX 是 JS 的语法扩展，最终编译为 <code>createElement</code> / <code>jsx</code> 函数调用，返回 React Element 对象（虚拟 DOM 描述）。</li><li>属性使用 camelCase（className、htmlFor），事件传函数，style 传对象。</li><li>表达式使用 <code>{}</code>，条件渲染可用三元、逻辑与、变量，列表用 map 并加 key。</li><li>Fragment 空标签 <code>&lt;&gt;&lt;/&gt;</code> 避免多余 DOM 包裹。</li></ul>`
+    },
+    {
+      q: '虚拟 DOM 是什么？React Fiber 架构解决了什么问题？',
+      a: `<h4>虚拟 DOM</h4>
+<p>用 JS 对象描述真实 DOM 结构（type、props、children 等），状态变化时生成新虚拟 DOM，通过 diff 计算差异，再批量更新真实 DOM，减少昂贵的 DOM 操作。</p>
+<h4>Fiber 架构（React 16+）</h4>
+<ul><li>Fiber 是新的协调引擎，把渲染工作拆分为可中断的小单元（Fiber 节点），通过链表结构连接。</li><li>支持<b>时间切片</b>：高优先级更新（用户输入）可以打断低优先级渲染，避免长任务卡顿。</li><li>两个阶段：<b>render 阶段</b>（可中断、可暂停、可复用，计算 diff 和副作用）→ <b>commit 阶段</b>（不可中断，真正更新 DOM、执行生命周期/effect）。</li><li>每个 Fiber 节点保存组件类型、state、props、effectTag、alternate（双缓冲树）等信息。</li><li>React 18 的并发渲染能力底层仍基于 Fiber 调度。</li></ul>`
+    },
+    {
+      q: '函数组件和类组件有什么区别？为什么推荐函数组件 + Hooks？',
+      a: `<table><tr><th>对比</th><th>函数组件 + Hooks</th><th>类组件</th></tr>
+<tr><td>状态与副作用</td><td>useState、useEffect 等 Hooks</td><td>this.state、生命周期</td></tr>
+<tr><td>代码简洁度</td><td>更简洁，逻辑按功能组织</td><td>逻辑分散在生命周期中</td></tr>
+<tr><td>this</td><td>无 this 烦恼</td><td>需注意事件绑定 this</td></tr>
+<tr><td>逻辑复用</td><td>自定义 Hook，灵活</td><td>HOC / render props，嵌套较深</td></tr>
+<tr><td>性能优化</td><td>React.memo + useMemo / useCallback</td><td>PureComponent / shouldComponentUpdate</td></tr>
+<tr><td>错误边界</td><td>暂不支持直接实现</td><td>支持 componentDidCatch</td></tr></table>
+<p>官方推荐新项目使用函数组件 + Hooks；类组件主要出现在老项目和错误边界实现中。</p>`
+    },
+    {
+      q: 'useState 的原理？setState 是同步还是异步？什么是自动批处理？',
+      a: `<h4>基本用法</h4>
+<pre><code>const [count, setCount] = useState(0);
+// 函数式更新，适合依赖旧值
+setCount(prev =&gt; prev + 1);
+
+// 初始值惰性计算
+const [data] = useState(() =&gt; expensiveCompute());</code></pre>
+<h4>setState 是同步还是异步</h4>
+<ul><li>setState 调用后不会立即更新组件，而是把更新加入队列，由 React 统一调度渲染。</li><li>React 18 之前：React 合成事件和生命周期中批量更新（异步表现），setTimeout、原生事件中同步刷新。</li><li>React 18 引入<b>自动批处理（Automatic Batching）</b>：所有场景（包括 Promise、setTimeout、原生事件）都会批量合并更新。</li><li>需要立即拿到更新后的值：使用函数式更新或在 useEffect / useLayoutEffect 中处理；<code>flushSync</code> 可强制同步刷新（慎用）。</li><li>对象状态需要返回新对象（不可变更新），直接修改原对象不会触发更新。</li></ul>
+<pre><code>// 依赖旧值可能拿到 stale 值
+setCount(count + 1);
+// 更稳妥
+setCount(c =&gt; c + 1);</code></pre>`
+    },
+    {
+      q: 'useEffect 的执行时机、依赖数组和清理函数？和 useLayoutEffect 有什么区别？',
+      a: `<pre><code>useEffect(() =&gt; {
+  const timer = setInterval(() =&gt; {}, 1000);
+  return () =&gt; clearInterval(timer); // 清理函数
+}, [dep]);</code></pre>
+<ul><li>在浏览器完成绘制后异步执行（不阻塞渲染），用于数据请求、订阅、DOM 操作等副作用。</li><li>依赖数组：不传 → 每次渲染后执行；空数组 → 仅挂载后执行一次；有依赖 → 依赖变化时执行。</li><li>清理函数：组件卸载时或下一次 effect 执行前调用，用于取消订阅/定时器/请求。</li><li>与生命周期对应：componentDidMount → 空依赖 effect；componentDidUpdate → 带依赖 effect；componentWillUnmount → 清理函数。</li><li>闭包问题：effect 捕获当次渲染的 props/state，依赖不全时拿到旧值，需补齐依赖或用 ref。</li></ul>
+<h4>useLayoutEffect</h4>
+<ul><li>在 DOM 更新完成后、浏览器绘制前<b>同步</b>执行，会阻塞绘制。</li><li>适合测量 DOM 尺寸、滚动位置同步调整等需要避免闪烁的场景。</li><li>服务端渲染中会警告，可仅在客户端使用或改用 useEffect。</li></ul>`
+    },
+    {
+      q: 'useMemo、useCallback、React.memo 有什么区别？如何正确做性能优化？',
+      a: `<ul><li><code>React.memo(Component)</code>：浅比较 props，没有变化则跳过重渲染（类组件对应 PureComponent）。</li><li><code>useMemo(fn, deps)</code>：缓存计算结果，避免每次渲染重复执行昂贵计算。</li><li><code>useCallback(fn, deps)</code>：缓存函数引用，常配合 React.memo 子组件和 effect 依赖。</li></ul>
+<pre><code>const Child = React.memo(function Child({ onSave, data }) {
+  return &lt;button onClick={onSave}&gt;{data}&lt;/button&gt;;
+});
+
+function Parent({ list }) {
+  const onSave = useCallback(() =&gt; save(list), [list]);
+  const total = useMemo(() =&gt; list.reduce((s, x) =&gt; s + x, 0), [list]);
+  return &lt;Child data={total} onSave={onSave} /&gt;;
+}</code></pre>
+<h4>常见误区</h4>
+<ul><li>不要过早优化：memo/useMemo 本身也有比较成本，简单计算或简单组件反而增加开销。</li><li>useCallback 单独使用意义不大，要配合 memo 子组件或 effect 依赖才有效。</li><li>每次渲染传内联对象/函数给 memo 子组件，浅比较仍会失败导致重渲染。</li></ul>`
+    },
+    {
+      q: 'useRef 有哪些用途？forwardRef 和 useImperativeHandle 怎么用？',
+      a: `<ul><li><b>获取 DOM 或组件实例</b>：<code>const inputRef = useRef(null)</code>，挂载后 <code>inputRef.current</code> 是 DOM 节点。</li><li><b>保存跨渲染的可变值</b>：修改 ref.current 不会触发重新渲染，适合保存定时器 id、上一次的值、渲染计数、WebSocket 实例等。</li><li><b>函数组件转发 ref</b>：<code>forwardRef</code> + <code>useImperativeHandle</code> 让父组件调用子组件方法。</li><li><b>避免闭包旧值</b>：在 effect 中读取 ref.current 可拿到最新值。</li></ul>
+<pre><code>const timerRef = useRef(null);
+useEffect(() =&gt; {
+  timerRef.current = setInterval(tick, 1000);
+  return () =&gt; clearInterval(timerRef.current);
+}, []);
+
+const inputRef = useRef(null);
+useEffect(() =&gt; { inputRef.current.focus(); }, []);</code></pre>`
+    },
+    {
+      q: 'useContext 和 useReducer 怎么用？有什么注意点？',
+      a: `<h4>useContext</h4>
+<ul><li>用于跨层级共享数据（主题、用户、语言），避免逐层 props 传递。</li><li><code>createContext()</code> 创建上下文，<code>Provider</code> 提供值，<code>useContext</code> 消费。</li><li>注意：Provider 的 value 变化会导致所有消费者重渲染；优化方式：拆分 Context、value 用 useMemo 缓存、消费者组件配合 memo。</li></ul>
+<h4>useReducer</h4>
+<ul><li>适合复杂状态逻辑：多个字段相互关联、下一步状态依赖上一步、需要集中管理状态转换。</li><li>接收 <code>(state, action) =&gt; newState</code> 和初始状态。</li><li>配合 useContext 可实现轻量版 Redux。</li></ul>
+<pre><code>const CountContext = createContext(0);
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'inc': return { count: state.count + 1 };
+    case 'dec': return { count: state.count - 1 };
+    default: return state;
+  }
+}
+
+const [state, dispatch] = useReducer(reducer, { count: 0 });
+const value = useContext(CountContext);</code></pre>`
+    },
+    {
+      q: 'React Hooks 使用规则有哪些？为什么不能条件调用？',
+      a: `<h4>使用规则</h4>
+<ol><li>只能在函数组件顶层或自定义 Hook 顶层调用。</li><li>不能在条件语句、循环、嵌套函数中调用。</li><li>只能在函数组件或自定义 Hook 中调用（普通函数不行）。</li></ol>
+<h4>为什么</h4>
+<p>React 内部使用链表按调用顺序保存每个 Hook 的状态（memoizedState 链表）。每次渲染都依赖固定的调用顺序来匹配状态；如果条件调用导致顺序变化，状态就会错位。因此必须在顶层按固定顺序调用。</p>
+<pre><code>// 错误：条件调用
+if (isLogin) {
+  useEffect(() =&gt; {}, []);
+}
+
+// 正确：条件写在 Hook 内部
+useEffect(() =&gt; {
+  if (!isLogin) return;
+  // ...
+}, [isLogin]);</code></pre>`
+    },
+    {
+      q: '受控组件和非受控组件有什么区别？',
+      a: `<h4>受控组件</h4>
+<ul><li>表单值由 React state 控制：<code>value={value} onChange={...}</code>。</li><li>优点：实时校验、格式化、状态可预测；缺点：每次输入都会触发重渲染，大表单需注意性能。</li></ul>
+<h4>非受控组件</h4>
+<ul><li>表单值由 DOM 自身管理，通过 <code>ref</code> 或 <code>defaultValue</code> 设置/读取。</li><li>优点：代码简单，适合简单表单、文件上传（file input 必须非受控）；缺点：无法实时控制值、校验和联动较麻烦。</li></ul>
+<pre><code>// 受控
+const [value, setValue] = useState('');
+&lt;input value={value} onChange={e =&gt; setValue(e.target.value)} /&gt;
+
+// 非受控
+const inputRef = useRef(null);
+&lt;input defaultValue="init" ref={inputRef} /&gt;
+const val = inputRef.current.value;</code></pre>`
+    },
+    {
+      q: 'React 事件机制 / 合成事件是什么？事件委托挂载在哪里？',
+      a: `<ul><li><b>合成事件（SyntheticEvent）</b>：React 对不同浏览器原生事件进行了封装，提供一致的 API 和兼容处理。</li><li><b>事件委托</b>：React 17 之前统一委托到 document，React 17+ 委托到根容器（createRoot 的根节点），支持多版本 React 共存，也便于微前端隔离。</li><li>React 18 使用原生事件监听 + 基于优先级的调度。</li><li>事件名采用 camelCase，传入函数而不是字符串。</li><li>阻止默认行为使用 <code>e.preventDefault()</code>，阻止冒泡使用 <code>e.stopPropagation()</code>。</li><li>需要访问原生事件使用 <code>e.nativeEvent</code>；原生事件和 React 事件混用时注意传播顺序。</li></ul>
+<pre><code>&lt;button onClick={(e) =&gt; { e.preventDefault(); e.stopPropagation(); }}&gt;按钮&lt;/button&gt;</code></pre>`
+    },
+    {
+      q: 'React 的 diff 算法和 key 的作用？',
+      a: `<h4>React 协调（diff）</h4>
+<ul><li><b>同层比较</b>：仅比较同一层级节点，不跨层级，降低复杂度至 O(n)。</li><li><b>类型不同</b>：直接销毁旧节点子树，创建新节点。</li><li><b>类型相同</b>：复用 DOM 节点，更新属性，继续比较子节点。</li><li><b>子节点列表</b>：按顺序遍历新旧节点，利用 <code>key</code> 快速匹配，减少节点移动。</li><li>React 16+ 基于 Fiber 实现可中断的协调。</li></ul>
+<h4>为什么 key 很重要</h4>
+<ul><li>key 帮助 React 识别哪些元素发生了变化，提高 diff 效率。</li><li>使用 index 作为 key 在列表头部插入/删除时会错位复用，导致组件状态错乱（如输入框内容）和性能下降。</li><li>key 应稳定唯一，不要使用随机数。</li></ul>`
+    },
+    {
+      q: 'React 组件通信有哪些方式？',
+      a: `<ul><li><b>父 → 子</b>：props（包括 children 插槽）。</li><li><b>子 → 父</b>：父组件传递回调函数，子组件调用。</li><li><b>兄弟</b>：状态提升到共同父组件。</li><li><b>跨层级</b>：Context（createContext + useContext）、Redux/Zustand 全局状态。</li><li><b>ref</b>：父组件通过 forwardRef / useImperativeHandle 调用子组件方法。</li><li><b>事件总线</b>：mitt 等库（简单场景，注意清理监听）。</li></ul>
+<pre><code>function Parent() {
+  const [user, setUser] = useState('');
+  return &lt;Child user={user} onPick={setUser} /&gt;;
+}
+function Child({ user, onPick }) {
+  return &lt;button onClick={() =&gt; onPick('Tom')}&gt;{user || '选择'}&lt;/button&gt;;
+}</code></pre>`
+    },
+    {
+      q: 'React 性能优化有哪些手段？',
+      a: `<h4>渲染层面</h4>
+<ul><li><code>React.memo</code> 避免无变化的子组件重渲染；<code>useMemo/useCallback</code> 缓存计算和函数引用。</li><li>合理拆分组件，避免父组件状态变化导致无关子组件刷新。</li><li>状态下移/上提按需选择；长列表使用虚拟列表（react-window、react-virtualized）。</li><li>列表使用稳定 key；避免在 render 中创建新对象/数组传给 memo 子组件。</li><li>使用 React DevTools Profiler 定位渲染瓶颈。</li></ul>
+<h4>加载与构建层面</h4>
+<ul><li>路由/组件懒加载：<code>React.lazy</code> + <code>Suspense</code>，按需拆包。</li><li>图片懒加载、压缩；大数据计算使用 Web Worker。</li><li>生产构建开启压缩、tree-shaking、代码分割；第三方库按需引入。</li><li>React 18 并发特性：useTransition/useDeferredValue 降低高优先级交互阻塞。</li></ul>`
+    },
+    {
+      q: 'React 18 有哪些新特性？并发渲染是什么？',
+      a: `<ul><li><b>并发渲染（Concurrent Rendering）</b>：可中断渲染，根据优先级调度任务；通过 <code>createRoot</code> 启用，<code>flushSync</code> 可退出批处理强制同步。</li><li><b>自动批处理</b>：setTimeout、Promise、原生事件中的多次 setState 也会合并为一次渲染。</li><li><b>startTransition / useTransition</b>：把更新标记为低优先级过渡更新，避免阻塞输入。</li><li><b>useDeferredValue</b>：延迟某个值的更新，用于渲染开销大的派生 UI。</li><li><b>Suspense 增强</b>：SSR 流式渲染、选择性注水；<code>useId</code> 解决服务端客户端 ID 一致性问题；<code>useSyncExternalStore</code> 用于外部状态订阅。</li><li><b>新的根 API</b>：<code>createRoot(container).render(&lt;App /&gt;)</code>，替代 ReactDOM.render。</li></ul>
+<pre><code>const [isPending, startTransition] = useTransition();
+startTransition(() =&gt; {
+  setKeyword(input); // 低优先级更新
+});</code></pre>`
+    },
+    {
+      q: 'React Router 的原理是什么？如何实现路由守卫？',
+      a: `<h4>常用 API</h4>
+<ul><li><code>BrowserRouter</code> / <code>HashRouter</code>：history / hash 模式。</li><li><code>Routes</code>、<code>Route</code>、<code>Navigate</code>、<code>Link</code>、<code>Outlet</code>、<code>useParams</code>、<code>useSearchParams</code>、<code>useNavigate</code>、<code>useLocation</code>。</li></ul>
+<h4>路由守卫</h4>
+<p>React Router 没有内置全局守卫，通常封装 <code>RequireAuth</code> 组件：</p>
+<pre><code>function RequireAuth({ children }) {
+  const token = useAuth();
+  const location = useLocation();
+  if (!token) {
+    return &lt;Navigate to="/login" replace state={{ from: location }} /&gt;;
+  }
+  return children;
+}
+
+&lt;Route path="/dashboard" element={&lt;RequireAuth&gt;&lt;Dashboard /&gt;&lt;/RequireAuth&gt;} /&gt;</code></pre>
+<ul><li>原理：基于 history 库监听地址变化，匹配路由规则渲染组件；使用 pushState 更新地址不刷新页面。</li><li>路由懒加载：<code>const Page = lazy(() =&gt; import('./Page'))</code> + Suspense。</li><li>BrowserRouter 需要服务端配置 fallback 到 index.html，否则刷新 404。</li></ul>`
+    },
+    {
+      q: '什么是错误边界？它能捕获哪些错误？',
+      a: `<ul><li>React 错误边界是一个组件，用于捕获子树在渲染、生命周期、构造函数中抛出的错误，阻止整个应用崩溃。</li><li>目前只能用类组件实现：<code>static getDerivedStateFromError</code> 渲染降级 UI，<code>componentDidCatch</code> 记录错误日志。</li><li>无法捕获：事件处理函数中的错误、异步代码（setTimeout / Promise）、服务端渲染错误、自身错误。</li></ul>
+<pre><code>class Boundary extends React.Component {
+  state = { hasError: false };
+  static getDerivedStateFromError() { return { hasError: true }; }
+  componentDidCatch(error, info) { console.error(error, info); }
+  render() {
+    if (this.state.hasError) return &lt;h2&gt;出错了&lt;/h2&gt;;
+    return this.props.children;
+  }
+}</code></pre>
+<p>实际项目可配合 react-error-boundary 库使用，支持重置、fallback 渲染等能力。</p>`
+    },
+    {
+      q: 'Redux 的工作流程和中间件原理？Redux Toolkit、Zustand 有哪些区别？',
+      a: `<h4>Redux 三大原则</h4>
+<ul><li>单一数据源：整个应用状态存储在唯一 store。</li><li>state 只读：只能通过 action 描述修改。</li><li>使用纯函数 reducer 执行修改：<code>(state, action) =&gt; newState</code>。</li></ul>
+<p>流程：组件 dispatch(action) → reducer 计算新 state → store 通知订阅者 → 组件更新。Redux 本身不依赖 React，通过 react-redux 的 Provider/useSelector/useDispatch 连接。</p>
+<h4>中间件</h4>
+<ul><li>redux-thunk：允许 dispatch 函数，处理异步。</li><li>redux-saga：用 generator 管理复杂异步流程。</li><li>中间件通过 applyMiddleware 增强 dispatch，形成洋葱模型，可处理日志、异步、路由跳转等副作用。</li></ul>
+<h4>工程选型</h4>
+<ul><li>Redux Toolkit（RTK）：官方推荐，内置 immer、createSlice，减少样板代码。</li><li>Zustand：轻量、学习成本低、无需 Provider，适合中小型项目。</li><li>MobX：响应式状态管理，写法接近 Vue。</li></ul>
+<pre><code>const slice = createSlice({
+  name: 'counter',
+  initialState: { value: 0 },
+  reducers: {
+    increment(state) { state.value += 1; }
+  }
+});</code></pre>`
+    },
+    {
+      q: 'HOC、Render Props、自定义 Hook 有什么区别？什么是闭包陷阱（stale closure）？',
+      a: `<h4>逻辑复用方式</h4>
+<ul><li><b>HOC（高阶组件）</b>：接收组件返回新组件的函数，如 withAuth；缺点是 props 命名冲突、嵌套层级深。</li><li><b>Render Props</b>：通过函数 prop 共享逻辑，如 <code>&lt;Mouse render={pos =&gt; ...} /&gt;</code>；缺点是回调嵌套。</li><li><b>自定义 Hook</b>：以 use 开头，内部可调用其他 Hook，返回状态/方法；现代最推荐。</li></ul>
+<h4>闭包陷阱</h4>
+<pre><code>function Counter() {
+  const [count, setCount] = useState(0);
+  useEffect(() =&gt; {
+    const timer = setInterval(() =&gt; {
+      setCount(count + 1); // 永远拿到初始 count=0
+    }, 1000);
+    return () =&gt; clearInterval(timer);
+  }, []);
+  return count;
+}</code></pre>
+<p><b>解决：</b>依赖数组补齐；使用函数式更新 <code>setCount(c =&gt; c + 1)</code>；用 useRef 保存最新值；把逻辑定义在 useEffect 内部。</p>`
+    },
+    {
+      q: 'React 和 Vue 有什么区别？如何做技术选型？',
+      a: `<table><tr><th>对比</th><th>React</th><th>Vue</th></tr>
+<tr><td>核心思想</td><td>函数式、不可变、JSX</td><td>响应式、模板语法、可变数据</td></tr>
+<tr><td>更新机制</td><td>setState 触发调度，自上而下重新渲染 + diff</td><td>响应式依赖收集，精确更新依赖组件</td></tr>
+<tr><td>状态更新优化</td><td>手动 memo / useMemo / useCallback</td><td>框架自动追踪依赖</td></tr>
+<tr><td>模板/写法</td><td>JSX 灵活、逻辑表达力强</td><td>SFC 模板直观、上手快</td></tr>
+<tr><td>生态与架构</td><td>生态庞大，库选择多，社区约定少</td><td>官方方案齐全（Router、Pinia），约定更统一</td></tr>
+<tr><td>调度能力</td><td>Fiber 并发渲染、时间切片</td><td>Vue3 编译优化 + diff 优化</td></tr></table>
+<p>选型没有绝对优劣：看团队技术栈、项目复杂度、性能要求与生态偏好。</p>`
+    }
+  ]
+},
+{
+  id: 'webpack', icon: '📦', title: 'Webpack', desc: '核心概念、构建流程、loader/plugin、HMR、缓存与打包优化',
+  questions: [
+    {
+      q: 'webpack 是什么？有哪些核心概念？',
+      a: `<p>webpack 是一个静态模块打包工具：从入口文件出发递归分析依赖关系，使用 loader 转换各种资源，最终输出浏览器可运行的静态资源（JS/CSS/图片等）。</p>
+<h4>核心概念</h4>
+<ul><li><b>entry</b>：入口，构建起点，支持多入口。</li><li><b>output</b>：输出配置，filename、path、chunkFilename、assetModuleFilename、clean 等。</li><li><b>loader</b>：模块转换器，把非 JS 或新语法文件转为 webpack 能处理的模块，如 babel-loader、css-loader、vue-loader。</li><li><b>plugin</b>：插件，基于 Tapable 钩子扩展 webpack 能力，贯穿整个生命周期，如 HtmlWebpackPlugin、MiniCssExtractPlugin。</li><li><b>mode</b>：development / production / none，自动启用对应优化（压缩、tree shaking、DefinePlugin）。</li><li><b>module</b>：rules 配置 loader 匹配规则（test / use / include / exclude）。</li><li><b>resolve</b>：模块解析配置，alias、extensions、mainFields。</li><li><b>devServer / optimization / devtool</b>：开发服务器、优化策略、sourcemap。</li></ul>`
+    },
+    {
+      q: 'webpack 的构建流程是怎样的？',
+      a: `<ol><li><b>初始化参数</b>：读取配置（webpack.config.js、命令行参数），初始化 Compiler 和插件。</li><li><b>开始编译</b>：调用 run，触发 beforeRun / run / compile 等钩子，从 entry 创建 Compilation。</li><li><b>编译模块</b>：从入口递归分析依赖，调用 loader 链转换模块，解析 AST 生成依赖关系（import / require）。</li><li><b>构建依赖图</b>：把每个模块及依赖加入依赖图。</li><li><b>生成 chunk</b>：根据 entry 和动态 import 划分 chunk。</li><li><b>输出文件</b>：通过 emit 钩子写出到 output.path。</li><li><b>完成</b>：触发 done 钩子。</li></ol>
+<p>核心钩子：compiler.hooks（run/compile/emit/done）、compilation.hooks（buildModule/optimize/moduleAssets/processAssets 等），底层基于 Tapable 实现同步/异步、串行/并行钩子。</p>`
+    },
+    {
+      q: 'loader 和 plugin 有什么区别？常见的 loader 和 plugin 有哪些？',
+      a: `<table><tr><th>对比</th><th>loader</th><th>plugin</th></tr>
+<tr><td>定位</td><td>模块转换器</td><td>功能扩展器</td></tr>
+<tr><td>作用对象</td><td>单个模块文件</td><td>整个构建流程</td></tr>
+<tr><td>配置位置</td><td>module.rules</td><td>plugins 数组</td></tr>
+<tr><td>执行方式</td><td>链式调用，从后往前（从右到左）</td><td>基于事件钩子，在生命周期各节点执行</td></tr>
+<tr><td>示例</td><td>babel-loader、css-loader、vue-loader</td><td>HtmlWebpackPlugin、MiniCssExtractPlugin</td></tr></table>
+<h4>常见 loader</h4>
+<ul><li><b>babel-loader</b>：配合 Babel 转译 JS 新语法。</li><li><b>ts-loader / esbuild-loader / swc-loader</b>：处理 TypeScript。</li><li><b>vue-loader</b>：解析 .vue 单文件组件。</li><li><b>css-loader / style-loader / postcss-loader / sass-loader / less-loader</b>：样式处理链条。</li><li><b>file-loader / url-loader</b>（webpack5 已内置 asset modules 替代）。</li></ul>
+<h4>常见 plugin</h4>
+<ul><li><b>HtmlWebpackPlugin</b>：生成 HTML 并自动注入 script/css。</li><li><b>CleanWebpackPlugin</b>：清理输出目录。</li><li><b>MiniCssExtractPlugin</b>：提取独立 CSS 文件。</li><li><b>DefinePlugin</b>：注入全局常量/环境变量。</li><li><b>CopyWebpackPlugin</b>：复制静态资源。</li><li><b>BundleAnalyzerPlugin</b>：分析打包体积。</li><li><b>CompressionWebpackPlugin</b>：生成 gzip / brotli。</li><li><b>TerserPlugin / CssMinimizerPlugin</b>：压缩 JS/CSS。</li></ul>
+<pre><code>// loader 链：从右到左执行
+{
+  test: /\.scss$/,
+  use: ['style-loader', 'css-loader', 'postcss-loader', 'sass-loader']
+}</code></pre>`
+    },
+    {
+      q: 'webpack 的 HMR（热更新）原理是什么？',
+      a: `<ol><li>开发服务器启动时，webpack-dev-server 与浏览器建立 WebSocket 连接（或 SSE）。</li><li>文件变化后重新编译，生成新的模块代码和 manifest（包含 hash 与更新后的模块映射）。</li><li>编译完成后通过 WebSocket 推送 hash 和 ok 消息给浏览器。</li><li>浏览器端 HMR runtime 收到通知后，通过 JSONP 请求获取更新后的 chunk。</li><li>HMR runtime 对比模块差异，调用热替换逻辑更新模块，并触发 accept 回调（vue-loader / react-refresh 实现组件局部刷新）。</li><li>若模块未被任何 accept 处理，则向上冒泡直到入口模块，仍无法处理则 reload 整页。</li></ol>
+<pre><code>devServer: {
+  hot: true,
+  port: 8080,
+  historyApiFallback: true,
+  proxy: { '/api': { target: 'http://localhost:3000', changeOrigin: true } }
+}</code></pre>`
+    },
+    {
+      q: 'webpack 如何做打包体积优化？',
+      a: `<ul><li><b>代码分割</b>：动态 import()、路由懒加载；配置 <code>optimization.splitChunks</code> 拆分公共依赖（chunks: 'all'、minSize、cacheGroups 拆分 vendor/vue/react）。</li><li><b>tree shaking</b>：基于 ESM 静态分析删除未使用代码；生产模式自动开启，配合 package.json 的 <code>sideEffects</code>。</li><li><b>压缩</b>：TerserPlugin 压缩 JS，CssMinimizerPlugin 压缩 CSS，CompressionWebpackPlugin 输出 gzip/brotli。</li><li><b>资源优化</b>：小图转 base64（asset maxSize），大图放 CDN；使用 <code>externals</code> 将大依赖排除并走 CDN。</li><li><b>体积分析</b>：BundleAnalyzerPlugin / webpack-bundle-analyzer 定位大模块。</li><li><b>按需引入</b>：babel-plugin-import、lodash-es 按需导入。</li><li><b>移除无用代码</b>：IgnorePlugin 忽略 moment 语言包等；alias 精确指向 esm 版本。</li></ul>
+<pre><code>optimization: {
+  splitChunks: {
+    chunks: 'all',
+    cacheGroups: {
+      vendors: {
+        test: /[\\/]node_modules[\\/]/,
+        name: 'vendors',
+        priority: -10
+      }
+    }
+  },
+  runtimeChunk: 'single'
+}</code></pre>`
+    },
+    {
+      q: 'webpack 如何优化构建速度？',
+      a: `<ul><li><b>缩小范围</b>：loader 配置 <code>include/exclude</code>（只处理 src，排除 node_modules）；减少 resolve.extensions；alias 精确指向；精简 resolve.modules。</li><li><b>利用缓存</b>：webpack5 持久化缓存 <code>cache: { type: 'filesystem' }</code>；babel-loader 开启 cacheDirectory；terser 缓存。</li><li><b>多进程/多线程</b>：thread-loader 放在开销大的 loader 前；esbuild-loader/swc-loader 替代 babel/terser；terser 开启 parallel。</li><li><b>减少不必要工作</b>：开发环境关闭压缩、CSS 提取；使用 eval-cheap-module-source-map；ForkTsCheckerWebpackPlugin 独立进程做类型检查。</li><li><b>工具升级</b>：升级 webpack5；开启 experiments.lazyCompilation 懒编译；必要时迁移 Vite。</li><li><b>分析</b>：speed-measure-webpack-plugin 定位耗时 loader/plugin；<code>webpack --profile</code> 生成构建报告。</li></ul>`
+    },
+    {
+      q: 'hash、chunkhash、contenthash 有什么区别？',
+      a: `<ul><li><b>[hash]</b>：与整个构建相关，每次修改任何文件，所有文件 hash 都会变化，不利于缓存。</li><li><b>[chunkhash]</b>：根据 chunk 内容计算，不同入口/chunk 独立；同一 chunk 内任一模块变化会影响整个 chunk。</li><li><b>[contenthash]</b>：根据文件实际内容计算，只有自身内容变化才改变，最利于浏览器长缓存，推荐用于 JS 和 CSS 文件名。</li><li><b>[fullhash]</b>：整体编译 hash（等同 hash）。</li></ul>
+<pre><code>output: {
+  filename: 'js/[name].[contenthash:8].js',
+  chunkFilename: 'js/[name].[contenthash:8].chunk.js',
+  assetModuleFilename: 'assets/[contenthash:8][ext][query]'
+}</code></pre>
+<p>提取 CSS 时建议使用 contenthash，避免 JS 变化导致 CSS 文件名变化影响缓存。</p>`
+    },
+    {
+      q: 'SourceMap 是什么？有哪些类型？如何选择？',
+      a: `<p>SourceMap 建立打包后代码与源码的映射关系，方便调试和错误定位。</p>
+<table><tr><th>类型</th><th>说明</th><th>特点</th></tr>
+<tr><td>eval</td><td>每个模块用 eval 包裹，带 sourceURL</td><td>最快，还原效果差</td></tr>
+<tr><td>source-map</td><td>独立 .map 文件，完整映射</td><td>最完整，体积大</td></tr>
+<tr><td>hidden-source-map</td><td>生成 map 但不引用</td><td>可上传错误监控平台，不暴露给浏览器</td></tr>
+<tr><td>inline-source-map</td><td>map 以 base64 内联</td><td>产物膨胀</td></tr>
+<tr><td>cheap-source-map</td><td>仅行映射</td><td>速度较快</td></tr>
+<tr><td>cheap-module-source-map</td><td>带 loader 处理后的行映射</td><td>开发常用</td></tr></table>
+<p>建议：开发环境 <code>eval-cheap-module-source-map</code>（速度快），生产环境 <code>source-map</code> 或 <code>hidden-source-map</code>（上传监控平台），不需要时关闭以减小体积和避免源码泄露。</p>`
+    },
+    {
+      q: '如何手写一个 loader 和 plugin？',
+      a: `<h4>手写 loader</h4>
+<p>loader 本质是一个导出函数的模块，接收源码字符串（或 Buffer），返回转换后的结果；this 上有 getOptions、callback、async、addDependency 等 API。</p>
+<pre><code>// replace-loader.js
+module.exports = function(source) {
+  const options = this.getOptions();
+  return source.replace(/__VERSION__/g, options.version);
+};
+
+// 异步 loader
+module.exports = async function(source) {
+  const result = await transform(source);
+  return result;
+};</code></pre>
+<h4>手写 plugin</h4>
+<p>plugin 是一个类或构造函数，接收 compiler，在特定钩子上注册回调。</p>
+<pre><code>class MyPlugin {
+  constructor(options) { this.options = options; }
+  apply(compiler) {
+    compiler.hooks.emit.tapAsync('MyPlugin', (compilation, callback) =&gt; {
+      const content = 'generated at ' + Date.now();
+      compilation.assets['version.txt'] = {
+        source: () =&gt; content,
+        size: () =&gt; content.length
+      };
+      callback();
+    });
+  }
+}</code></pre>`
+    },
+    {
+      q: 'webpack 5 有哪些新特性？',
+      a: `<ul><li><b>持久化缓存</b>：<code>cache: { type: 'filesystem' }</code>，大幅提升二次构建速度。</li><li><b>模块联邦（Module Federation）</b>：多个独立构建共享代码，实现微前端运行时模块共享。</li><li><b>资源模块（Asset Modules）</b>：内置处理图片字体，替代 file-loader / url-loader / raw-loader。</li><li><b>更好的 tree shaking 和长期缓存</b>：改进依赖追踪、chunk id 与 module id 确定性（deterministic），提升缓存命中。</li><li><b>Node.js polyfill 自动移除</b>：不再自动引入 path、crypto 等 polyfill，需要手动配置 fallback。</li><li><b>其他</b>：output.clean、topLevelAwait 支持、实验性 lazyCompilation。</li></ul>`
+    },
+    {
+      q: 'webpack 如何配置多环境和开发代理？环境变量怎么处理？',
+      a: `<ul><li>多环境配置文件：webpack.common.js + webpack.dev.js + webpack.prod.js，使用 webpack-merge 合并；通过 <code>--env production</code> 传递环境。</li><li>环境变量：dotenv 加载 .env 文件，通过 DefinePlugin 注入 <code>process.env.XXX</code>；或使用 cross-env 设置 Node 环境变量。</li><li>开发服务器：devServer.hot、port、host、historyApiFallback（history 路由）、client.overlay、proxy 代理跨域。</li><li>注意：DefinePlugin 变量在编译时替换，不要放敏感信息（会进入客户端代码）。</li></ul>
+<pre><code>devServer: {
+  proxy: {
+    '/api': {
+      target: 'http://localhost:3000',
+      changeOrigin: true,
+      pathRewrite: { '^/api': '' }
+    }
+  }
+}</code></pre>`
+    },
+    {
+      q: 'Tree Shaking 的原理和前提是什么？',
+      a: `<p>Tree shaking 指打包时移除未被使用的代码（dead code），减小产物体积。</p>
+<ul><li>依赖 <b>ES Module 的静态结构</b>（import/export 编译时确定）；CommonJS 的动态 require 无法可靠分析。</li><li>生产模式下 Terser 会删除无副作用但未使用的代码；模块级未使用的导出通过标记删除。</li><li><b>sideEffects</b>：package.json 中配置 <code>"sideEffects": false</code> 或列出有副作用的文件，告知打包器未使用的模块可安全删除（CSS 导入、polyfill 等需排除）。</li><li>webpack 通过 <code>usedExports</code> + <code>sideEffects</code> + Terser 配合实现。</li><li>Babel 转换可能影响纯函数判断，必要时使用 <code>/*#__PURE__*/</code> 注释辅助；避免将 ESM 转成 CommonJS（会破坏 tree shaking）。</li></ul>`
+    }
+  ]
+},
+{
+  id: 'vite', icon: '⚡', title: 'Vite', desc: '原生 ESM、esbuild 预构建、HMR、Rollup 生产构建与配置',
+  questions: [
+    {
+      q: 'Vite 是什么？为什么它这么快？',
+      a: `<p>Vite 是下一代前端构建工具，开发环境基于浏览器原生 ESM + esbuild 按需编译，生产环境使用 Rollup 打包。</p>
+<h4>为什么快</h4>
+<ul><li><b>冷启动快</b>：不先打包整个项目，按浏览器请求的模块按需编译，启动时间几乎与项目规模无关。</li><li><b>基于原生 ESM</b>：浏览器直接通过 <code>&lt;script type="module"&gt;</code> 加载 ES 模块，Vite 只做转换不做打包，把工作交给浏览器和 HTTP 缓存。</li><li><b>esbuild 预构建依赖</b>：用 Go 编写的 esbuild 将 node_modules 依赖预构建为 ESM 文件，速度比 JS 工具快很多，同时解决 CommonJS 转 ESM 和大量小请求问题。</li><li><b>按需编译</b>：只编译当前页面用到的模块，首屏按需加载。</li><li><b>HMR 快</b>：基于 ESM，修改哪个模块只让相关模块失效，不需要重新打包整个 bundle。</li></ul>`
+    },
+    {
+      q: 'Vite 开发环境和生产环境有什么区别？为什么生产环境仍然要打包？',
+      a: `<table><tr><th>对比</th><th>开发环境（serve）</th><th>生产环境（build）</th></tr>
+<tr><td>核心方式</td><td>不打包，按需转换 ESM，浏览器原生加载</td><td>使用 Rollup 完整打包 + 优化</td></tr>
+<tr><td>依赖处理</td><td>esbuild 预构建到 node_modules/.vite</td><td>Rollup 解析并 tree-shaking</td></tr>
+<tr><td>HMR</td><td>原生 ESM + 模块图精准更新</td><td>不涉及</td></tr>
+<tr><td>压缩</td><td>无需</td><td>esbuild 压缩 JS/CSS（可选 terser）</td></tr>
+<tr><td>产物</td><td>按需返回的转换后模块</td><td>带 hash 的静态资源</td></tr></table>
+<p><b>生产为什么必须打包：</b>用户设备与网络差异大，未打包会产生大量细碎请求；无法完成兼容性转换、tree-shaking、代码分割、CSS 提取、压缩和长期缓存优化，这些都需要在构建阶段处理。</p>`
+    },
+    {
+      q: 'Vite 的依赖预构建是什么？解决了什么问题？',
+      a: `<h4>依赖预构建（Dep Optimization）</h4>
+<p>Vite 启动时扫描项目依赖（来自入口 HTML 和源码），使用 esbuild 把 node_modules 中的依赖处理并输出到 <code>node_modules/.vite/deps</code>。</p>
+<h4>做两件事</h4>
+<ol><li><b>转换模块格式</b>：很多第三方库仍以 CommonJS / UMD 发布，浏览器原生 ESM 不支持；预构建将其转为 ESM。</li><li><b>合并请求</b>：一个包可能由成百上千个小文件组成，浏览器发起大量请求会阻塞；预构建合并为少量文件，同时提升缓存效率。</li></ol>
+<h4>额外细节</h4>
+<ul><li>预构建结果缓存到磁盘，后续启动直接复用；依赖或配置变化时重新构建。</li><li>可通过 <code>optimizeDeps.include / exclude / esbuildOptions</code> 手动控制。</li><li>动态 import 新依赖时开发服务器会自动发现并重新预构建，可能触发页面刷新。</li></ul>`
+    },
+    {
+      q: '为什么 Vite 开发用 esbuild、生产用 Rollup？',
+      a: `<ul><li><b>esbuild</b>：编译和打包速度极快，适合开发阶段的依赖预构建、语法转换、TS/JSX 编译和代码压缩；但在复杂代码分割、精细 tree-shaking、CSS 处理和插件生态方面能力相对有限。</li><li><b>Rollup</b>：成熟的打包器，擅长 ESM 静态分析、tree-shaking、代码分割、chunk 控制与插件生态，产物质量高、可配置性强，适合生产构建。</li><li>Vite 生产构建用 Rollup 打包，并用 esbuild 做最终压缩（也可配置 terser）兼顾速度；CSS、静态资源、插件体系通过 Rollup 侧完成。</li><li>趋势：Vite 生态正在推进 Rust 化的 Rolldown 打包器，可作为了解点。</li></ul>`
+    },
+    {
+      q: 'Vite 的 HMR（热更新）原理是什么？',
+      a: `<ol><li>Vite 为每个模块维护依赖图（ModuleGraph），记录 importer 和 imported 关系。</li><li>文件修改后，Vite 根据模块图找到受影响的模块，从修改模块向上查找 HMR 边界。</li><li>若修改的模块自身调用了 <code>import.meta.hot.accept</code>，则只更新该模块；否则边界上移，直到入口模块则整页刷新。</li><li>通过 WebSocket 向浏览器推送 update 消息，包含更新模块路径和时间戳。</li><li>浏览器端 HMR Client 接收到消息后，通过动态 <code>import(path + '?t=' + timestamp)</code> 请求新模块（query 绕过浏览器缓存）。</li><li>替换模块实例并执行 hot.accept 回调；Vue/React 插件分别通过 HMR API 保留组件状态并重新渲染。</li></ol>
+<pre><code>if (import.meta.hot) {
+  import.meta.hot.accept('./dep.js', (newDep) =&gt; {
+    // 处理更新
+  });
+}</code></pre>`
+    },
+    {
+      q: 'Vite 如何配置？插件机制是怎样的？有哪些常用插件？',
+      a: `<pre><code>// vite.config.js
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import path from 'path';
+
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: { '@': path.resolve(__dirname, 'src') }
+  },
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': { target: 'http://localhost:3000', changeOrigin: true }
+    }
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: { vue: ['vue', 'vue-router', 'pinia'] }
+      }
+    }
+  }
+});</code></pre>
+<ul><li>插件是一个函数，返回插件对象，包含 name、enforce（pre/post）、apply（serve/build）、config、configResolved 以及兼容 Rollup 的钩子（resolveId、load、transform、generateBundle 等）。</li><li>插件执行顺序：alias → 用户插件 pre → 核心插件 → 用户插件 normal → 构建插件 post。</li><li>常用插件：@vitejs/plugin-vue、@vitejs/plugin-react、@vitejs/plugin-legacy、vite-plugin-compression、unplugin-auto-import、unplugin-vue-components、vite-plugin-svg-icons。</li></ul>`
+    },
+    {
+      q: 'Vite 中如何使用环境变量？import.meta.env 有哪些内置变量？',
+      a: `<ul><li>项目根目录创建 <code>.env</code>、<code>.env.development</code>、<code>.env.production</code>、<code>.env.local</code> 等文件。</li><li>只有以 <code>VITE_</code> 开头的变量才会暴露给客户端代码。</li><li>代码中通过 <code>import.meta.env.VITE_API_BASE</code> 访问；内置变量：MODE、DEV、PROD、SSR、BASE_URL。</li><li>在 vite.config 中可用 <code>loadEnv(mode, process.cwd(), '')</code> 加载 env 配置。</li><li><code>vite --mode staging</code> 可指定模式；环境变量在构建时静态替换，不是运行时读取。</li><li>敏感信息不要放在 VITE_ 变量中，会被打包进客户端代码。</li></ul>
+<pre><code>// .env.production
+VITE_API_BASE=https://api.example.com
+
+// 代码
+const baseUrl = import.meta.env.VITE_API_BASE;</code></pre>`
+    },
+    {
+      q: 'Vite 中静态资源（图片、CSS、字体）如何处理？',
+      a: `<ul><li><b>import 导入</b>：返回解析后的 URL；小于 <code>assetsInlineLimit</code>（默认 4KB）的资源会内联为 base64。</li><li><b>public 目录</b>：原样复制到产物根目录，通过绝对路径 <code>/logo.png</code> 访问，不经过构建处理（适合 favicon、robots.txt）。</li><li><b>new URL</b>：<code>new URL('./img.png', import.meta.url).href</code> 动态引用资源。</li><li><b>后缀控制</b>：<code>?url</code> 返回 URL、<code>?raw</code> 返回字符串内容、<code>?inline</code> 强制内联。</li><li><b>产物命名</b>：build.assetsDir、rollupOptions.output.assetFileNames 配置带 hash 的路径。</li><li>CSS 中的 url() 也会被自动解析和处理。</li></ul>
+<pre><code>import logo from './assets/logo.png';
+console.log(logo); // 构建后带 hash 的 URL
+
+const imgUrl = new URL('./img.png', import.meta.url).href;</code></pre>`
+    },
+    {
+      q: 'Vite 和 Webpack 有什么区别？项目如何选型？',
+      a: `<table><tr><th>对比</th><th>Vite</th><th>Webpack</th></tr>
+<tr><td>开发启动</td><td>基于原生 ESM 按需编译，毫秒级启动</td><td>需先打包依赖和代码，项目大时启动慢</td></tr>
+<tr><td>HMR</td><td>基于 ESM 精准失效，速度快</td><td>重新构建受影响 chunk，按 bundle 更新</td></tr>
+<tr><td>生产构建</td><td>Rollup（正在向 Rolldown 演进）</td><td>webpack 自身</td></tr>
+<tr><td>配置</td><td>更简洁、开箱即用</td><td>更灵活、配置复杂但生态成熟</td></tr>
+<tr><td>生态</td><td>现代框架首选，社区活跃</td><td>历史项目多、插件生态成熟、定制能力强</td></tr>
+<tr><td>适用</td><td>新项目、现代浏览器、Vue/React 项目</td><td>老项目、复杂定制、兼容旧浏览器/特殊构建流程</td></tr></table>
+<p>Vite 对浏览器原生 ESM 有要求，旧浏览器需要 @vitejs/plugin-legacy；开发环境通过预构建解决 CJS 包问题。总体上新项目优先 Vite，老项目或特殊场景可用 webpack / Rspack。</p>`
+    },
+    {
+      q: 'Vite 项目有哪些性能优化手段？',
+      a: `<ul><li><b>产物拆分</b>：<code>build.rollupOptions.output.manualChunks</code> 拆分框架/UI 库/公共业务；路由懒加载自动按路由拆包。</li><li><b>资源优化</b>：调整 <code>assetsInlineLimit</code>、图片压缩或放 CDN、<code>build.cssCodeSplit</code> 按需拆分 CSS。</li><li><b>压缩</b>：默认 esbuild 压缩，可切 terser；配合 vite-plugin-compression 输出 gzip/brotli。</li><li><b>体积分析</b>：rollup-plugin-visualizer / vite-bundle-visualizer 查看大模块。</li><li><b>预构建优化</b>：optimizeDeps.include 提前预构建常用依赖，避免开发时反复重新预构建。</li><li><b>缓存</b>：contenthash 文件名 + 合理 HTTP 缓存；依赖预构建缓存。</li><li><b>运行性能</b>：异步组件懒加载、虚拟列表、图片懒加载、按需引入 UI 库组件。</li></ul>`
+    },
+    {
+      q: 'Vite 如何处理浏览器兼容性？@vitejs/plugin-legacy 有什么用？',
+      a: `<ul><li><b>build.target</b>：指定构建目标（默认现代浏览器），可设为 <code>'es2015'</code> 或结合 browserslist。</li><li><b>@vitejs/plugin-legacy</b>：为旧浏览器提供兼容构建，生成 legacy chunk + SystemJS polyfill，通过 <code>&lt;script nomodule&gt;</code> 按需加载，现代浏览器加载常规 ESM 包。</li><li>legacy 插件会增加产物体积和构建时间；现代项目通常只兼容较新浏览器。</li><li>Polyfill 可使用 core-js 按需引入，或交给 plugin-legacy 自动处理。</li></ul>
+<pre><code>import legacy from '@vitejs/plugin-legacy';
+export default defineConfig({
+  plugins: [
+    legacy({ targets: ['defaults', 'not IE 11'] })
+  ]
+});</code></pre>`
+    },
+    {
+      q: 'import.meta.glob 有什么用？Vite 还有哪些高级能力（SSR、库模式、预构建问题）？',
+      a: `<pre><code>// 懒加载匹配的所有文件，返回路径到动态 import 的映射
+const modules = import.meta.glob('./views/**/*.vue');
+// 同步导入
+const eagerModules = import.meta.glob('./icons/*.svg', { eager: true });</code></pre>
+<ul><li><b>常见预构建问题</b>：新增依赖后首次访问触发重新预构建导致页面刷新，可在 optimizeDeps.include 中显式声明；monorepo 链接包需配置 exclude / include。</li><li><b>开发环境注意</b>：开发环境走原生 ESM 加载，某些依赖写法（如动态 require）可能报错，需保证依赖为 ESM 或正确预构建。</li><li><b>SSR</b>：Vite 提供 SSR 支持（ssrLoadModule），Nuxt、VitePress 等框架基于其构建。</li><li><b>库模式</b>：<code>build.lib</code> 将项目打包为组件库/工具库，输出 es/cjs/umd 格式，配合 vite-plugin-dts 生成类型声明。</li><li><b>常用命令</b>：<code>vite</code> 启动开发、<code>vite build</code> 构建、<code>vite preview</code> 预览产物。</li></ul>`
+    },
+    {
+      q: 'Vite 面试速答：架构、局限和常见对比追问。',
+      a: `<ul><li><b>Vite 的架构？</b>开发：原生 ESM + esbuild 预构建 + Rollup 插件容器；生产：Rollup 打包 + esbuild 压缩。</li><li><b>为什么开发不打包？</b>浏览器原生 ESM 可直接加载模块，服务器按需转换；项目越大，按需加载优势越明显。</li><li><b>为什么比 webpack dev 快？</b>省去全量打包与依赖分析，启动只做预构建和入口解析；HMR 粒度细到模块级。</li><li><b>Vite 的局限？</b>首次依赖预构建需等待；部分 CommonJS 依赖兼容问题；dev 与 prod 行为可能存在差异；生产仍依赖 Rollup 生态。</li><li><b>Vite 支持什么框架？</b>Vue、React、Svelte、Solid、Preact、Lit、原生 TS 等，生态插件统一。</li><li><b>Vite 和 Webpack 可以共存吗？</b>可以按项目/阶段选用；微前端中不同子应用可使用不同构建工具。</li></ul>`
+    }
+  ]
+},
+{
+  id: 'bonus', icon: '🧠', title: '浏览器 & 网络（加分）', desc: 'HTTP 缓存、HTTP/2/3、TCP、HTTPS、安全、性能与手写题',
+  questions: [
+    {
+      q: 'HTTP 缓存机制是什么？强缓存和协商缓存有什么区别？',
+      a: `<h4>强缓存</h4>
+<p>浏览器直接使用本地缓存，不发请求，状态码 200（from cache）。</p>
+<ul><li><code>Cache-Control</code>（HTTP/1.1，优先）：<code>max-age=3600</code>、<code>no-cache</code>（可缓存但需协商验证）、<code>no-store</code>（不缓存）、<code>public/private</code>、<code>immutable</code>。</li><li><code>Expires</code>（HTTP/1.0）：绝对时间，受客户端时间影响，优先级低于 Cache-Control。</li></ul>
+<h4>协商缓存</h4>
+<p>强缓存失效后，浏览器携带验证字段请求服务器，资源未变化时返回 304 并使用本地缓存。</p>
+<ul><li><code>Last-Modified</code> / <code>If-Modified-Since</code>：基于文件修改时间，精度为秒。</li><li><code>ETag</code> / <code>If-None-Match</code>：基于内容标识，更精确，优先级高于 Last-Modified。</li></ul>
+<h4>实践策略</h4>
+<ul><li>HTML：no-cache（每次协商）或短缓存，保证入口文件更新。</li><li>带 hash 的 JS/CSS/图片：长缓存 <code>max-age=31536000, immutable</code>。</li><li>接口数据：按业务决定，一般 no-store 或短缓存。</li><li>流程：内存缓存 → 磁盘缓存 → 强缓存未过期直接使用 → 过期走协商缓存 → 304 或 200。</li></ul>`
+    },
+    {
+      q: '常见 HTTP 状态码有哪些？常见请求方法和幂等性？',
+      a: `<h4>常见状态码</h4>
+<ul><li><b>1xx</b>：100 Continue、101 切换协议（WebSocket）。</li><li><b>2xx</b>：200 OK、201 Created、204 No Content、206 Partial Content（范围请求/断点续传）。</li><li><b>3xx</b>：301 永久重定向、302 临时重定向、303 见其它（POST 后跳 GET）、304 Not Modified（协商缓存）、307/308 保持方法和请求体。</li><li><b>4xx</b>：400 参数错误、401 未认证、403 无权限、404 不存在、405 方法不允许、408 超时、413 请求体过大、429 请求过多。</li><li><b>5xx</b>：500 内部错误、502 网关错误、503 服务不可用、504 网关超时。</li></ul>
+<h4>请求方法</h4>
+<ul><li>GET 查询、POST 新增/提交、PUT 全量更新、PATCH 局部更新、DELETE 删除、HEAD 只取响应头、OPTIONS 预检/查询支持的方法。</li><li><b>幂等性</b>：GET、PUT、DELETE、HEAD、OPTIONS 幂等；POST 非幂等（重复提交会产生副作用），PATCH 不保证。</li><li>GET 参数在 URL 中且可缓存，POST 参数在请求体中，一般不可缓存。</li></ul>`
+    },
+    {
+      q: 'HTTP/1.1、HTTP/2、HTTP/3 有什么区别？',
+      a: `<table><tr><th>版本</th><th>传输层</th><th>关键特性</th><th>主要问题</th></tr>
+<tr><td>HTTP/1.1</td><td>TCP</td><td>持久连接 keep-alive、文本协议、管线化（少用）</td><td>队头阻塞；浏览器同域名并发连接数限制；头部冗余</td></tr>
+<tr><td>HTTP/2</td><td>TCP</td><td>二进制分帧、多路复用、HPACK 头部压缩、服务器推送（逐步废弃）</td><td>TCP 层队头阻塞；需要 HTTPS</td></tr>
+<tr><td>HTTP/3</td><td>QUIC（UDP）</td><td>基于 UDP、内置 TLS 1.3、0/1-RTT 建连、解决 TCP 队头阻塞、连接迁移</td><td>部署和中间设备兼容成本较高</td></tr></table>
+<ul><li>HTTP/2 多路复用让同一连接上并行多个请求，消除了应用层队头阻塞，但 TCP 丢包仍会阻塞所有流。</li><li>HTTP/3 用 QUIC 在 UDP 上实现可靠传输，流之间独立，丢包只影响单条流。</li></ul>`
+    },
+    {
+      q: 'TCP 三次握手和四次挥手的过程？为什么需要三次和四次？',
+      a: `<h4>三次握手</h4>
+<ol><li>客户端发送 SYN（seq=x），进入 SYN_SENT。</li><li>服务端回复 SYN + ACK（seq=y, ack=x+1），进入 SYN_RCVD。</li><li>客户端回复 ACK（ack=y+1），双方进入 ESTABLISHED。</li></ol>
+<p><b>为什么三次：</b>确认双方收发能力都正常；防止历史失效的连接请求突然到达服务端，造成资源浪费；两次无法确认客户端能收到服务端的响应。</p>
+<h4>四次挥手</h4>
+<ol><li>主动方发送 FIN，进入 FIN_WAIT_1。</li><li>被动方回复 ACK，进入 CLOSE_WAIT；主动方进入 FIN_WAIT_2。</li><li>被动方数据发送完后发送 FIN + ACK，进入 LAST_ACK。</li><li>主动方回复 ACK，进入 TIME_WAIT，等待 2MSL 后关闭；被动方收到后关闭。</li></ol>
+<p><b>为什么四次：</b>TCP 是全双工，两个方向需要分别关闭；被动方收到 FIN 后可能还有数据要发送，所以 ACK 和 FIN 不能合并。</p>
+<p><b>TIME_WAIT 等待 2MSL 的原因：</b>保证最后一个 ACK 能到达对方（丢失后可重传）；让本次连接的残留报文在网络中消失，避免影响新连接。</p>`
+    },
+    {
+      q: 'HTTPS 的原理是什么？TLS 握手做了什么？',
+      a: `<ul><li>HTTPS = HTTP + TLS，提供加密传输、身份认证、完整性校验。</li><li><b>混合加密</b>：握手阶段使用非对称加密（RSA/ECDHE）协商出对称密钥，数据传输阶段使用对称加密（AES-GCM / ChaCha20），兼顾安全与性能。</li><li><b>数字证书</b>：CA 签发，包含域名、公钥、有效期和签名；浏览器用内置 CA 公钥验证证书链，确认服务器身份，防止中间人攻击。</li><li><b>握手流程（简化）</b>：客户端发送支持的协议和随机数 → 服务端返回证书和随机数 → 客户端验证证书并生成/协商预主密钥（用公钥加密或 ECDHE）→ 双方基于随机数计算会话密钥 → 交换 Finished 验证。</li><li>TLS 1.2 约 2-RTT，TLS 1.3 优化为 1-RTT，支持 0-RTT 重连。</li><li>常见优化：会话复用（Session Ticket）、OCSP Stapling、证书链精简、HTTP/2 与 TLS 1.3 配合。</li></ul>`
+    },
+    {
+      q: '在浏览器地址栏输入 URL 到看到页面，完整过程中间发生了什么？（网络角度）',
+      a: `<ol><li>浏览器解析输入，判断是 URL 还是搜索内容。</li><li><b>DNS 解析</b>：浏览器 DNS 缓存 → 系统 hosts → 本地 DNS 服务器 → 根/顶级/权威域名服务器，得到 IP。</li><li><b>建立 TCP 连接</b>：三次握手（HTTP/3 则基于 UDP/QUIC）。</li><li><b>TLS 握手</b>（HTTPS）：证书校验、协商密钥。</li><li><b>发送 HTTP 请求</b>：请求行、请求头、请求体（自动携带 Cookie 等）。</li><li><b>服务器处理并返回响应</b>：经过 CDN / 负载均衡 / 网关 / 应用服务器，返回状态行、响应头和响应体。</li><li><b>浏览器解析渲染</b>：HTML → DOM，CSS → CSSOM，合成渲染树，布局、绘制、合成。</li><li>加载子资源（JS/CSS/图片），执行 JS，触发 DOMContentLoaded / load。</li><li>连接复用或关闭。</li></ol>
+<h4>关联优化</h4>
+<ul><li>DNS：dns-prefetch、CDN、减少或不滥用域名分片。</li><li>连接：preconnect、HTTP/2 多路复用、TLS 1.3、减少重定向。</li><li>请求：静态资源强缓存、接口合并与缓存。</li></ul>`
+    },
+    {
+      q: 'Cookie、localStorage、sessionStorage、IndexedDB 有什么区别？',
+      a: `<table><tr><th>特性</th><th>Cookie</th><th>localStorage</th><th>sessionStorage</th><th>IndexedDB</th></tr>
+<tr><td>容量</td><td>约 4KB</td><td>约 5MB</td><td>约 5MB</td><td>容量大（可达几百 MB）</td></tr>
+<tr><td>随请求发送</td><td>同源请求自动携带</td><td>不携带</td><td>不携带</td><td>不携带</td></tr>
+<tr><td>生命周期</td><td>可设过期时间，默认会话</td><td>持久保存，手动清除</td><td>标签页关闭清空</td><td>持久保存</td></tr>
+<tr><td>作用域</td><td>同源 + path/domain</td><td>同源共享</td><td>同源且同标签页</td><td>同源</td></tr>
+<tr><td>API 特点</td><td>document.cookie 字符串操作</td><td>同步 API</td><td>同步 API</td><td>异步、支持事务和索引、可存结构化数据/文件</td></tr></table>
+<ul><li>Cookie 可设置 <code>HttpOnly</code>（JS 不可读，防 XSS 窃取）、<code>Secure</code>（仅 HTTPS）、<code>SameSite</code>（防 CSRF）。</li><li>localStorage 同步 API 会阻塞主线程，不宜存大量数据；敏感信息不建议直接存 localStorage。</li><li>需要带过期时间的自动清理可使用 sessionStorage 或封装带时间戳的 storage 工具。</li></ul>`
+    },
+    {
+      q: '前端常见安全问题有哪些？XSS 和 CSRF 如何防御？',
+      a: `<h4>XSS（跨站脚本攻击）</h4>
+<ul><li>类型：存储型（恶意脚本存数据库）、反射型（URL 注入）、DOM 型（前端直接 innerHTML）。</li><li>防御：输出转义/编码（Vue/React 默认转义）、避免 innerHTML，必须时用 DOMPurify 过滤、设置 CSP、Cookie 加 HttpOnly、输入校验。</li></ul>
+<h4>CSRF（跨站请求伪造）</h4>
+<ul><li>攻击者诱导已登录用户向目标站点发送请求，利用浏览器自动携带 Cookie。</li><li>防御：SameSite Cookie、CSRF Token 校验、校验 Origin/Referer、敏感操作二次验证（验证码/密码）。</li></ul>
+<h4>其他安全问题</h4>
+<ul><li><b>点击劫持</b>：用 iframe 覆盖诱导点击；防御 X-Frame-Options、CSP frame-ancestors。</li><li><b>中间人攻击</b>：HTTPS + HSTS。</li><li><b>依赖安全</b>：npm audit、锁版本、避免引入不可信第三方脚本。</li><li><b>CSP</b>：Content-Security-Policy 限制资源来源、禁止内联脚本（或使用 nonce/hash）。</li><li><b>敏感数据</b>：不要在前端代码和日志中暴露密钥、token、用户隐私数据。</li></ul>`
+    },
+    {
+      q: '有哪些核心性能指标？如何系统性地做性能优化？',
+      a: `<h4>核心指标</h4>
+<ul><li><b>FP / FCP</b>：首次绘制 / 首次内容绘制。</li><li><b>LCP</b>（最大内容绘制）：首屏主要内容加载时间，目标 ≤2.5s。</li><li><b>CLS</b>（布局偏移）：视觉稳定性，目标 ≤0.1，图片/字体需预留尺寸。</li><li><b>INP / FID</b>：交互延迟（INP 已取代 FID），目标 ≤200ms。</li><li><b>TTFB</b>：首字节时间，反映网络和服务端响应速度。</li><li>工具：Lighthouse、Chrome Performance、Web Vitals 库、PerformanceObserver。</li></ul>
+<h4>优化手段</h4>
+<ul><li><b>网络层</b>：CDN、HTTP/2 或 HTTP/3、缓存策略、gzip/brotli、preconnect / dns-prefetch、preload 关键资源、prefetch 预取。</li><li><b>资源层</b>：代码分割与懒加载、图片压缩/懒加载/webp/响应式图片、字体子集化、删除无用依赖。</li><li><b>渲染层</b>：关键 CSS 内联、SSR/SSG、避免阻塞渲染的脚本、骨架屏、减少布局抖动、虚拟列表。</li><li><b>运行时</b>：防抖节流、Web Worker 处理大计算、长任务拆分、内存泄漏排查、减少重排重绘。</li><li><b>监控</b>：RUM 真实用户监控、性能上报、异常监控。</li></ul>`
+    },
+    {
+      q: '浏览器的多进程架构是怎样的？为什么 JS 是单线程？Web Worker 有什么用？',
+      a: `<h4>多进程架构</h4>
+<ul><li>浏览器主进程、渲染进程（一般每个标签页一个，多进程隔离）、GPU 进程、网络进程、插件进程等。</li><li>渲染进程包含主线程（JS 解析执行、样式、布局、绘制）、合成线程、网络线程等；主线程 JS 执行与渲染互斥。</li></ul>
+<h4>为什么 JS 是单线程</h4>
+<p>JS 最初为 DOM 操作设计，多线程同时修改 DOM 会导致复杂的同步问题；单线程 + 事件循环保证执行顺序简单可控。</p>
+<h4>Web Worker</h4>
+<ul><li>在独立线程执行脚本，不阻塞主线程，适合大计算、图片处理、数据解析。</li><li>限制：不能直接访问 DOM、window、document；通过 postMessage 通信（结构化克隆），可访问 navigator、fetch、WebSocket、IndexedDB 等。</li><li>使用：<code>new Worker(new URL('./worker.js', import.meta.url))</code>。</li><li>其他线程：Service Worker（后台代理/离线缓存）、Worklet（渲染相关的音频/动画工作线程）。</li></ul>`
+    },
+    {
+      q: '手写：并发请求控制，限制同时最多执行 N 个任务。',
+      a: `<p>场景：100 个请求，限制同时最多 5 个。</p>
+<pre><code>async function asyncPool(limit, tasks) {
+  const results = [];
+  const running = new Set();
+  for (let i = 0; i &lt; tasks.length; i++) {
+    const task = tasks[i]();
+    const p = Promise.resolve(task).finally(() =&gt; running.delete(p));
+    results.push(p);
+    running.add(p);
+    if (running.size &gt;= limit) {
+      await Promise.race(running);
+    }
+  }
+  return Promise.all(results);
+}
+
+// 使用
+await asyncPool(5, urls.map(url =&gt; () =&gt; fetch(url)));</code></pre>
+<p><b>思路：</b>维护执行中队列；每发起一个任务，达到并发上限时 await Promise.race 等待任意一个完成再继续；结果按原顺序收集；个别任务失败可自行 catch 或改用 allSettled。</p>`
+    },
+    {
+      q: '手写：sleep、重试、instanceof、Object.create。',
+      a: `<pre><code>// sleep
+const sleep = ms =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms));
+
+// 失败重试（指数退避）
+async function retry(fn, times = 3, delay = 500) {
+  let lastErr;
+  for (let i = 0; i &lt; times; i++) {
+    try { return await fn(); }
+    catch (err) {
+      lastErr = err;
+      if (i &lt; times - 1) await sleep(delay * Math.pow(2, i));
+    }
+  }
+  throw lastErr;
+}
+
+// 手写 instanceof
+function myInstanceof(left, right) {
+  if (left == null || typeof left !== 'object') return false;
+  const proto = right.prototype;
+  let cur = Object.getPrototypeOf(left);
+  while (cur) {
+    if (cur === proto) return true;
+    cur = Object.getPrototypeOf(cur);
+  }
+  return false;
+}
+
+// 手写 Object.create
+function create(proto) {
+  function F() {}
+  F.prototype = proto;
+  return new F();
+}</code></pre>`
+    },
+    {
+      q: '高频算法手写：快排、二分查找、两数之和、反转链表。',
+      a: `<h4>快速排序</h4>
+<pre><code>function quickSort(arr) {
+  if (arr.length &lt;= 1) return arr;
+  const pivot = arr[Math.floor(arr.length / 2)];
+  const left = [], right = [], mid = [];
+  for (const x of arr) {
+    if (x &lt; pivot) left.push(x);
+    else if (x &gt; pivot) right.push(x);
+    else mid.push(x);
+  }
+  return [...quickSort(left), ...mid, ...quickSort(right)];
+}</code></pre>
+<h4>二分查找</h4>
+<pre><code>function binarySearch(arr, target) {
+  let l = 0, r = arr.length - 1;
+  while (l &lt;= r) {
+    const mid = (l + r) &gt;&gt; 1;
+    if (arr[mid] === target) return mid;
+    if (arr[mid] &lt; target) l = mid + 1;
+    else r = mid - 1;
+  }
+  return -1;
+}</code></pre>
+<h4>两数之和</h4>
+<pre><code>function twoSum(nums, target) {
+  const map = new Map();
+  for (let i = 0; i &lt; nums.length; i++) {
+    const need = target - nums[i];
+    if (map.has(need)) return [map.get(need), i];
+    map.set(nums[i], i);
+  }
+  return [];
+}</code></pre>
+<h4>反转链表</h4>
+<pre><code>function reverseList(head) {
+  let prev = null, cur = head;
+  while (cur) {
+    const next = cur.next;
+    cur.next = prev;
+    prev = cur;
+    cur = next;
+  }
+  return prev;
+}</code></pre>
+<p><b>复杂度：</b>快排平均 O(n log n)、最坏 O(n²)；二分 O(log n)；两数之和 O(n) 时间 / O(n) 空间；反转链表 O(n) 时间 / O(1) 空间。</p>`
+    }
+  ]
+},
+
+];
+
+const STORE_KEY = 'fe-interview-mastered-v1';
+const THEME_KEY = 'fe-interview-theme';
+let mastered = {};
+try { mastered = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { mastered = {}; }
+const openSet = new Set();
+let keyword = '';
+
+const qid = (sec, i) => sec.id + '-' + i;
+const stripHtml = s => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase();
+
+function matches(q) {
+  if (!keyword) return true;
+  return (q.q + ' ' + stripHtml(q.a)).toLowerCase().includes(keyword);
+}
+
+function updateStats() {
+  let total = 0, done = 0;
+  DATA.forEach(sec => sec.questions.forEach((q, i) => {
+    total++;
+    if (mastered[qid(sec, i)]) done++;
+  }));
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('stats').textContent = '共 ' + total + ' 题 · 已掌握 ' + done + ' 题';
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+  DATA.forEach(sec => {
+    const n = sec.questions.filter((q, i) => mastered[qid(sec, i)]).length;
+    const el = document.querySelector('.nav-prog[data-sec="' + sec.id + '"]');
+    if (el) el.textContent = n + '/' + sec.questions.length;
+  });
+}
+
+function render() {
+  const nav = document.getElementById('nav');
+  const content = document.getElementById('content');
+  let navHtml = '', contentHtml = '';
+
+  DATA.forEach(sec => {
+    const items = [];
+    sec.questions.forEach((q, i) => { if (matches(q)) items.push({ q, i, id: qid(sec, i) }); });
+    if (!items.length && keyword) return;
+
+    const secDone = sec.questions.filter((q, i) => mastered[qid(sec, i)]).length;
+    navHtml += '<a class="nav-item" href="#sec-' + sec.id + '">' +
+      '<span class="nav-ic">' + sec.icon + '</span>' +
+      '<span class="nav-name">' + sec.title + '</span>' +
+      '<span class="nav-prog" data-sec="' + sec.id + '">' + secDone + '/' + sec.questions.length + '</span>' +
+      '</a>';
+
+    let body = '';
+    items.forEach(({ q, i, id }) => {
+      const open = openSet.has(id);
+      const done = !!mastered[id];
+      body += '<div class="q-item' + (open ? ' open' : '') + (done ? ' mastered' : '') + '" data-id="' + id + '">' +
+        '<div class="q-head">' +
+        '<span class="q-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<div class="q-title">' + q.q + '</div>' +
+        '<label class="master" title="标记为已掌握"><input type="checkbox"' + (done ? ' checked' : '') + '><span>掌握</span></label>' +
+        '<span class="arrow">▾</span>' +
+        '</div>' +
+        '<div class="q-body"><div class="answer">' + q.a + '</div></div>' +
+        '</div>';
+    });
+
+    contentHtml += '<section class="section" id="sec-' + sec.id + '">' +
+      '<div class="sec-head">' +
+      '<div class="sec-icon">' + sec.icon + '</div>' +
+      '<div class="sec-info"><h3>' + sec.title + '</h3><p>' + (sec.desc || '') + '</p></div>' +
+      '<span class="sec-count">' + sec.questions.length + ' 题</span>' +
+      '</div>' + body + '</section>';
+  });
+
+  if (!contentHtml) {
+    contentHtml = '<div class="empty">没有找到相关题目，换个关键词试试～</div>';
+  }
+  nav.innerHTML = navHtml;
+  content.innerHTML = contentHtml;
+  updateStats();
+}
+
+const contentEl = document.getElementById('content');
+contentEl.addEventListener('click', e => {
+  if (e.target.closest('.master')) return;
+  const head = e.target.closest('.q-head');
+  if (!head) return;
+  const item = head.parentElement;
+  const id = item.dataset.id;
+  const willOpen = !item.classList.contains('open');
+  item.classList.toggle('open', willOpen);
+  if (willOpen) openSet.add(id); else openSet.delete(id);
+});
+contentEl.addEventListener('change', e => {
+  const cb = e.target.closest('.master input[type="checkbox"]');
+  if (!cb) return;
+  const item = cb.closest('.q-item');
+  const id = item.dataset.id;
+  if (cb.checked) mastered[id] = 1; else delete mastered[id];
+  item.classList.toggle('mastered', cb.checked);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(mastered)); } catch (err) {}
+  updateStats();
+});
+
+let searchTimer = null;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  const val = e.target.value;
+  searchTimer = setTimeout(() => {
+    keyword = val.trim().toLowerCase();
+    render();
+  }, 120);
+});
+
+document.getElementById('expandBtn').addEventListener('click', () => {
+  document.querySelectorAll('#content .q-item').forEach(el => {
+    el.classList.add('open');
+    openSet.add(el.dataset.id);
+  });
+});
+document.getElementById('collapseBtn').addEventListener('click', () => {
+  document.querySelectorAll('#content .q-item').forEach(el => {
+    el.classList.remove('open');
+    openSet.delete(el.dataset.id);
+  });
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('确定清空所有「已掌握」记录吗？')) return;
+  mastered = {};
+  try { localStorage.removeItem(STORE_KEY); } catch (err) {}
+  render();
+});
+
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+}
+let savedTheme = null;
+try { savedTheme = localStorage.getItem(THEME_KEY); } catch (err) {}
+applyTheme(savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem(THEME_KEY, next); } catch (err) {}
+});
+
+render();
+</script>
+</body>
+</html>
